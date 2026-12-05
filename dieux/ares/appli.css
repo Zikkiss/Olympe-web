@@ -1,0 +1,319 @@
+/* Arès, l'appli (appli.html?dieu=ares) : les écrans de RaFit, piste « Bronze antique ».
+   Papier crème, encre brune, bronze (alimentation), rouge sang (séances) ; filets fins plutôt que cartes ;
+   Fraunces (titres, chiffres) et Instrument Sans (texte). Clair et sombre (automatique, ou dans les réglages).
+   Marque : olympe/dieux/ares/marque/. */
+
+@font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url("polices/Fraunces-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("polices/InstrumentSans-Regular.woff") format("woff"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600 700; font-display: swap; src: url("polices/InstrumentSans-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : clair ------------------------------------------------------------------------ */
+:root {
+  --fond: #F3EDE3; --surface: #FBF8F2; --surface-2: #E9E0D2; --encre: #2A1F17; --pale: #6A5E52; --trait: #D9CDBB;
+  --accent: #2A1F17; --accent-encre: #FBF8F2; --danger: #A3261B;
+  --police: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --police-titre: "Fraunces", Georgia, serif;
+  --rayon: 4px;
+  --c-seance: #8E2A1E; --c-repas: #8A6330; --c-agenda: #4F5D6E; --c-eau: #2F6E9E; --c-alerte: #A65F12; --c-danger: #A3261B;
+  --c-proteines: #A8384F; --c-glucides: #2F6E9E; --c-lipides: #9A7426; --c-ok: #3F6E3A;
+  --n-aucun: #B9AE9F; --n-faible: #3F7FC0; --n-modere: #97B85A; --n-optimal: #3F7F38; --n-eleve: #C8402F;
+  --peau: #FBF8F2; --cheveux: #E3D8C6; --encre-planche: rgba(42, 31, 23, 0.65);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #17120E; --surface: #201913; --surface-2: #2C231B; --encre: #F1E8DA; --pale: #B3A592; --trait: #3A2F25;
+    --accent: #F1E8DA; --accent-encre: #17120E; --danger: #EF8A78;
+    --c-seance: #D9634F; --c-repas: #CFA266; --c-agenda: #A8B4C2; --c-eau: #6FA9D8; --c-alerte: #E0A04A; --c-danger: #EF8A78;
+    --c-proteines: #E27F95; --c-glucides: #6FA9D8; --c-lipides: #D9B465; --c-ok: #8DC28A;
+    --peau: #2A221B; --cheveux: #4A3F34; --encre-planche: rgba(241, 232, 218, 0.7);
+  }
+}
+:root[data-theme="sombre"] {
+  --fond: #17120E; --surface: #201913; --surface-2: #2C231B; --encre: #F1E8DA; --pale: #B3A592; --trait: #3A2F25;
+  --accent: #F1E8DA; --accent-encre: #17120E; --danger: #EF8A78;
+  --c-seance: #D9634F; --c-repas: #CFA266; --c-agenda: #A8B4C2; --c-eau: #6FA9D8; --c-alerte: #E0A04A; --c-danger: #EF8A78;
+  --c-proteines: #E27F95; --c-glucides: #6FA9D8; --c-lipides: #D9B465; --c-ok: #8DC28A;
+  --peau: #2A221B; --cheveux: #4A3F34; --encre-planche: rgba(241, 232, 218, 0.7);
+  color-scheme: dark;
+}
+:root[data-theme="clair"] { color-scheme: light; }
+.socle-btn { border-radius: var(--rayon); }
+.socle-feuille { border-radius: 10px 10px 0 0; }
+.socle-alerte, .socle-login { border-radius: 6px; }
+.socle-page-tete h1 { font-weight: 600; }
+
+/* ---- Écrans ------------------------------------------------------------------------------------ */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic.mini { width: 0.9rem; height: 0.9rem; color: var(--pale); }
+.ic.grand { width: 4rem; height: 4rem; color: var(--pale); }
+.ar-ecran { display: flex; flex-direction: column; height: 100dvh; }
+.ar-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.5rem, env(safe-area-inset-top)) 0.75rem 0.25rem; }
+.ar-tete h1 { margin: 0 0 0 0.25rem; font-family: var(--police-titre); font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+.ar-titre-repas { color: var(--encre); }
+.ar-flex { flex: 1; min-width: 0; }
+.ar-defile > * { flex-shrink: 0; }
+.ar-defile { flex: 1; overflow-y: auto; padding: 0.5rem 0.9rem 7.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.ar-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none;
+  color: var(--encre); cursor: pointer; flex: none; text-decoration: none; }
+.ar-ib:hover { background: var(--surface-2); }
+.ar-ib.plein { background: var(--accent); color: var(--accent-encre); border-radius: var(--rayon); }
+.ar-ib.plein.seance { background: var(--c-seance); color: #fff; border-radius: var(--rayon); }
+.ar-ib.repas { color: var(--c-repas); }
+.ar-ib.coche { color: var(--pale); }
+.ar-ib.coche.oui { color: var(--c-ok); }
+.ar-ib-date { position: relative; }
+.ar-ib-date .ar-ib { background: none; }
+.ar-date-cachee { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.ar-jours { display: flex; align-items: center; }
+.ar-jours.large { background: none; }
+.ar-jour-label { min-width: 6.5rem; min-height: 2.75rem; border: 0; background: none; font-family: var(--police-titre); font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+.ar-jours.large .ar-jour-label { flex: 1; font-weight: 600; }
+.ar-petit { font-size: 0.8125rem; color: var(--pale); }
+.ar-petit.bloc { display: block; }
+.ar-petit.fort { font-weight: 600; font-size: 0.75rem; }
+.ar-petit.centre, .centre { text-align: center; }
+.ar-petit.danger, .danger { color: var(--danger); }
+.hausse { color: var(--c-agenda); } .baisse { color: var(--c-seance); }
+.ar-vide { margin: 0.25rem; color: var(--pale); }
+.ar-vide-centre { margin: 0; padding: 3rem 1rem; text-align: center; color: var(--pale); }
+.ar-section { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.ar-section { padding-top: 0.6rem; border-top: 1px solid var(--encre); }
+.ar-section h2 { flex: 1; margin: 0; font-family: var(--police-titre); font-size: 1.2rem; font-weight: 600; }
+.ar-etiquette { font-size: 0.875rem; color: var(--pale); }
+.ar-large { width: 100%; }
+.socle-btn.seance, .socle-btn.plein.seance { background: var(--c-seance); border-color: var(--c-seance); color: #fff; }
+.socle-btn.plein.repas { background: var(--c-repas); border-color: var(--c-repas); color: #fff; }
+.socle-btn.plein.eau { background: var(--c-eau); border-color: var(--c-eau); color: #fff; }
+.socle-btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+
+/* ---- Blocs : filets fins plutôt que cartes ------------------------------------------------------ */
+.ar-carte { padding: 0.9rem 0; border-top: 1px solid var(--trait); display: flex; flex-direction: column; gap: 0.6rem; }
+.ar-carte.serre { padding: 0; gap: 0; border-top: 1px solid var(--encre); }
+.ar-carte.graphe, .ar-carte.carte-muscles { padding: 0.9rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); }
+.ar-carte.alerte, .ar-carte.ok { padding: 0.75rem 0.9rem; border: 1px solid var(--trait); border-left: 3px solid var(--c-agenda); border-radius: var(--rayon); background: var(--surface); }
+.ar-carte.alerte.critique { border-left-color: var(--c-danger); }
+.ar-carte.alerte.attention { border-left-color: var(--c-alerte); }
+.ar-carte.alerte.reussi, .ar-carte.ok { border-left-color: var(--c-ok); }
+.ar-carte.eau { border-top: 1px solid var(--trait); }
+.ar-ok { display: flex; align-items: center; gap: 0.6rem; color: var(--c-ok); }
+.ar-ok strong { color: var(--encre); font-weight: 600; }
+.ar-alerte { display: flex; gap: 0.75rem; align-items: flex-start; }
+.ar-alerte strong { font-family: var(--police-titre); font-weight: 600; }
+.ar-alerte .ic { width: 1.5rem; height: 1.5rem; }
+.critique .ar-alerte .ic { color: var(--c-danger); } .attention .ar-alerte .ic { color: var(--c-alerte); }
+.info .ar-alerte .ic { color: var(--c-agenda); } .reussi .ar-alerte .ic { color: var(--c-ok); }
+.ar-alerte p { margin: 0.25rem 0 0; font-size: 0.8125rem; color: var(--pale); }
+.ar-italique { font-style: italic; margin: 0; }
+
+/* ---- Chiffres du jour (agenda) : quatre colonnes entre deux filets ----------------------------------- */
+.ar-chiffres { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0.25rem 1rem 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--trait); }
+.ar-chiffre { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.6rem 0.4rem; border: 0; border-left: 1px solid var(--trait);
+  background: none; text-align: left; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ar-chiffre:first-child { border-left: 0; padding-left: 0; }
+button.ar-chiffre, .ar-chiffre[role=button] { cursor: pointer; }
+.ar-chiffre strong { font-family: var(--police-titre); font-size: 1.5rem; font-weight: 600; line-height: 1.15; }
+.ar-chiffre span { font-size: 0.6875rem; color: var(--pale); }
+.ar-chiffre.repas strong { color: var(--c-repas); } .ar-chiffre.seance strong { color: var(--c-seance); }
+.ar-chiffre.eau strong { color: var(--c-eau); } .ar-chiffre.ok strong { color: var(--c-ok); } .ar-chiffre.alerte strong { color: var(--c-alerte); }
+
+/* ---- Anneaux ------------------------------------------------------------------------------------- */
+.ar-anneau { position: relative; display: grid; place-items: center; flex: none; }
+.ar-anneau svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ar-anneau circle { fill: none; }
+.ar-anneau .piste { opacity: 0.18; }
+.ar-anneau .arc { stroke-linecap: round; }
+.ar-anneau .arc.trop { stroke: var(--c-danger); }
+@media (prefers-reduced-motion: no-preference) { .ar-anneau .arc { transition: stroke-dasharray 0.45s ease-out; } }
+.ar-anneau-centre { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.35rem; }
+.ar-anneau-centre strong { font-size: 0.9375rem; line-height: 1.1; }
+.ar-anneau-centre strong.grand { font-family: var(--police-titre); font-size: 2rem; font-weight: 600; }
+.ar-anneau-centre .ic.eau { color: var(--c-eau); }
+
+/* ---- Frise du jour (agenda) ---------------------------------------------------------------------- */
+.ar-frise { flex: 1; overflow-y: auto; padding: 0.6rem 0 7rem; }
+.ar-frise-contenu { position: relative; }
+.ar-heure { position: absolute; left: 0; right: 8px; display: flex; align-items: center; gap: 8px; }
+.ar-heure span { width: 52px; text-align: right; font-size: 0.75rem; font-weight: 600; color: var(--pale); transform: translateY(-50%); }
+.ar-heure i { flex: 1; height: 1px; background: var(--trait); transform: translateY(-50%); }
+.ar-bloc { position: absolute; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.3rem 0 0.65rem; border-radius: var(--rayon);
+  color: var(--encre); background: var(--surface); border: 1px solid var(--trait); cursor: pointer; overflow: hidden; }
+.ar-bloc.seance { border-left: 3px solid var(--c-seance); }
+.ar-bloc.seance .ic { color: var(--c-seance); }
+.ar-bloc.repas { border-left: 3px solid var(--c-repas); }
+.ar-bloc.repas .ic { color: var(--c-repas); }
+.ar-bloc.faite { background: color-mix(in srgb, var(--c-ok) 8%, var(--surface)); }
+.ar-bloc-texte strong { font-weight: 600; }
+.ar-bloc .ic { width: 1.25rem; height: 1.25rem; }
+.ar-bloc-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ar-bloc-texte strong, .ar-bloc-texte span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-bloc-texte span { font-size: 0.6875rem; color: var(--pale); }
+.ar-bloc-coche { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: 0; background: none; color: var(--pale); cursor: pointer; flex: none; }
+.ar-bloc.faite .ar-bloc-coche { color: var(--c-ok); }
+.ar-maintenant { position: absolute; left: 0; right: 8px; display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.ar-maintenant span { width: 52px; text-align: right; font-size: 0.6875rem; font-weight: 700; color: var(--c-danger); transform: translateY(-50%); }
+.ar-maintenant b { width: 8px; height: 8px; border-radius: 50%; background: var(--c-danger); transform: translateY(-50%); }
+.ar-maintenant i { flex: 1; height: 2px; background: var(--c-danger); transform: translateY(-50%); }
+.ar-libre { position: absolute; left: 64px; right: 16px; margin: 0; text-align: center; color: var(--pale); }
+
+/* ---- Listes (cartes de séance, programmes, résultats) ---------------------------------------------- */
+.ar-onglets-haut { display: flex; border-bottom: 1px solid var(--trait); padding: 0 0.5rem; }
+.ar-onglets-haut button { flex: 1; min-height: 3rem; border: 0; border-bottom: 3px solid transparent; background: none; font-weight: 600;
+  color: var(--pale); cursor: pointer; }
+.ar-onglets-haut button.on { color: var(--encre); border-bottom-color: var(--encre); }
+.ar-liste { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--trait); }
+.ar-liste.dense { gap: 0; }
+.ar-tuile { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 4rem; padding: 0.6rem 0.25rem; border: 0;
+  border-bottom: 1px solid var(--trait); border-radius: 0; background: none; text-align: left; cursor: pointer; touch-action: pan-y;
+  transition: transform 0.15s; }
+.ar-tuile.glisse { transition: none; background: color-mix(in srgb, var(--danger) 12%, var(--surface)); }
+.ar-tuile.statique { cursor: default; box-shadow: none; background: none; border-bottom: 1px solid var(--trait); border-radius: 0; min-height: 3.25rem; }
+.ar-tuile.danger { color: var(--danger); }
+.ar-tuile-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.ar-tuile-texte strong { font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 600; }
+.ar-pastille { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: var(--rayon); color: #fff; flex: none; }
+.ar-pastille.seance { background: var(--c-seance); }
+.ar-pastille.eteinte { background: var(--pale); }
+.ar-switch, .interrupteur input { appearance: none; -webkit-appearance: none; width: 3.25rem; height: 2rem; border-radius: 999px; background: color-mix(in srgb, var(--pale) 45%, transparent);
+  position: relative; cursor: pointer; flex: none; transition: background 0.2s; margin: 0; }
+.ar-switch::after, .interrupteur input::after { content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.5rem; height: 1.5rem;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
+.ar-switch:checked, .interrupteur input:checked { background: var(--c-seance); }
+.ar-switch:checked::after, .interrupteur input:checked::after { transform: translateX(1.25rem); }
+
+/* ---- Formulaires ---------------------------------------------------------------------------------- */
+.ar-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--pale); }
+.ar-champ input, .ar-champ select, .ar-champ textarea, .ar-select, .ar-date-heure input, .ar-ligne-reglage > input {
+  min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); color: var(--encre);
+  font-size: 1rem; width: 100%; }
+.ar-champ textarea { padding: 0.6rem 0.85rem; resize: vertical; }
+.ar-champ-ligne { display: flex; align-items: center; gap: 0.5rem; }
+.ar-champ-ligne input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: var(--rayon);
+  background: var(--surface); color: var(--encre); font-size: 1rem; }
+.ar-champ-ligne.court { width: 7.5rem; }
+.ar-champ-ligne.court input { text-align: center; font-weight: 700; }
+.ar-suffixe { color: var(--pale); font-size: 0.875rem; }
+.ar-ligne-reglage { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.25rem; }
+.ar-ligne-reglage > input { width: auto; }
+.ar-date-heure { display: flex; gap: 0.5rem; }
+.ar-date-heure input { width: auto; }
+.ar-stepper { display: flex; align-items: center; gap: 0.15rem; }
+.ar-stepper strong { min-width: 5.5rem; text-align: center; }
+.ar-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); }
+.ar-segments button { flex: 1; min-height: 2.5rem; padding: 0 0.6rem; border: 0; border-radius: 2px; background: none; font-size: 0.875rem;
+  font-weight: 600; color: var(--pale); cursor: pointer; white-space: nowrap; }
+.ar-segments button.on { background: var(--encre); color: var(--surface); }
+.ar-puces { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ar-puces.defile { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.ar-puces.centre { justify-content: center; }
+.ar-puce { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); font-size: 0.875rem;
+  font-weight: 600; cursor: pointer; white-space: nowrap; }
+.ar-puce.on { background: var(--encre); border-color: var(--encre); color: var(--surface); }
+.ar-exos { display: flex; flex-direction: column; gap: 0.5rem; }
+.ar-exo { padding: 0.6rem 0.4rem 0.75rem 0.75rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); }
+.ar-exo-tete { display: flex; align-items: flex-end; gap: 0.25rem; }
+.ar-exo-tete .ar-champ { flex: 1; }
+.ar-exo-chiffres { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 0.5rem; padding-right: 0.35rem; }
+.ar-curseur { display: flex; flex-direction: column; gap: 0.3rem; }
+.ar-curseur input { accent-color: var(--c-seance); }
+.ar-entete { margin: 1.25rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--encre); font-family: var(--police-titre); font-size: 1.125rem; font-weight: 600; color: var(--encre); }
+
+/* ---- Progression -------------------------------------------------------------------------------- */
+.ar-stats { display: flex; align-items: center; }
+.ar-bilan { display: flex; align-items: center; gap: 1.1rem; }
+.ar-stat { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ar-stat strong { font-family: var(--police-titre); font-size: 1.375rem; font-weight: 600; }
+.ar-courbe { width: 100%; height: auto; }
+.ar-courbe .grille { stroke: var(--trait); stroke-width: 1; }
+.ar-courbe .axe { fill: var(--pale); font-size: 10px; }
+.ar-courbe .trace { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ar-courbe .trace.pointilles { stroke-dasharray: 6 4; }
+.ar-courbe .aire { opacity: 0.08; }
+.ar-courbe .ligne { stroke-width: 1.5; stroke-dasharray: 6 4; stroke: var(--pale); }
+.ar-courbe .ligne.objectif { stroke: var(--c-ok); }
+.ar-courbe .axe.objectif { fill: var(--c-ok); font-size: 11px; }
+.ar-courbe .ligne.zero { stroke-dasharray: none; opacity: 0.5; }
+.ar-legende { display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: 0.75rem; }
+.ar-legende span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.ar-legende i { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
+
+/* ---- Alimentation ----------------------------------------------------------------------------- */
+.ar-macros { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.ar-macro { display: flex; flex-direction: column; gap: 0.25rem; }
+.ar-macro-tete { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; }
+.ar-barre { width: 100%; height: 2px; background: var(--trait); overflow: hidden; }
+.ar-barre span { display: block; height: 100%; border-radius: inherit; }
+.proteines .ar-barre span { background: var(--c-proteines); } .glucides .ar-barre span { background: var(--c-glucides); }
+.lipides .ar-barre span { background: var(--c-lipides); }
+.ar-repas { padding: 0.35rem 0; border-bottom: 1px solid var(--trait); }
+.ar-repas:last-child { border-bottom: 0; }
+.ar-repas-tete { display: flex; align-items: center; gap: 0.5rem; color: var(--c-repas); }
+.ar-repas-tete .ic { width: 1.25rem; height: 1.25rem; }
+.ar-repas-tete strong { font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 600; color: var(--encre); }
+.ar-aliment { display: flex; align-items: center; gap: 0.3rem; width: 100%; min-height: 2.5rem; padding: 0.25rem 0.25rem 0.25rem 1.75rem; border: 0;
+  background: none; text-align: left; cursor: pointer; }
+.ar-aliment-nom { flex: 1; }
+.ar-eau { display: flex; align-items: center; gap: 0.6rem; }
+.ar-gros-boutons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.ar-gros { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; height: 5.75rem;
+  border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); background: none; font-size: 0.8125rem;
+  font-weight: 600; cursor: pointer; }
+.ar-gros .ic { width: 1.9rem; height: 1.9rem; color: var(--c-repas); }
+.ar-recherche { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); color: var(--pale); }
+.ar-recherche input { flex: 1; min-height: 3rem; border: 0; background: none; color: var(--encre); font-size: 1rem; }
+.ar-recherche input:focus { outline: none; }
+.ar-recherche:focus-within { outline: 2px solid var(--accent); }
+.ar-resultats { display: flex; flex-direction: column; }
+.ar-resultat { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.25rem; padding: 0.3rem 0.25rem; border: 0;
+  border-bottom: 1px solid var(--trait); background: none; text-align: left; cursor: pointer; }
+.ar-resultat .ic { color: var(--c-repas); }
+.ar-portion { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.ar-kcal-grand { font-family: var(--police-titre); font-size: 2.5rem; font-weight: 600; color: var(--c-repas); }
+.ar-pgl { display: flex; gap: 0.9rem; font-weight: 600; }
+.ar-pgl .p { color: var(--c-proteines); } .ar-pgl .g { color: var(--c-glucides); } .ar-pgl .l { color: var(--c-lipides); }
+.ar-portion-g { display: flex; align-items: center; gap: 0.25rem; }
+.ar-portion .ar-select { width: auto; min-width: 12rem; }
+
+/* ---- Code-barres ------------------------------------------------------------------------------- */
+.ar-viseur { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 3 / 4; max-height: 60dvh; }
+.ar-video { width: 100%; height: 100%; object-fit: cover; }
+.ar-cadre { position: absolute; left: 50%; top: 45%; width: 70%; height: 24%; transform: translate(-50%, -50%); border: 2px solid #fff; border-radius: 4px; }
+.ar-viseur p { position: absolute; left: 0; right: 0; bottom: 1.5rem; margin: 0; text-align: center; color: #fff; font-weight: 700; }
+
+/* ---- Corps ------------------------------------------------------------------------------------- */
+.ar-vide-grand { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2.5rem 1.5rem 1.5rem; text-align: center; }
+.ar-vide-grand h2 { margin: 0; font-family: var(--police-titre); font-size: 1.5rem; font-weight: 600; }
+.ar-vide-grand p { margin: 0 0 0.75rem; color: var(--pale); }
+.ar-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.ar-cellule { display: flex; flex-direction: column; justify-content: center; gap: 0.05rem; min-height: 5.25rem; padding: 0.75rem;
+  border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); text-align: left; cursor: pointer; }
+.ar-cellule strong { font-family: var(--police-titre); font-size: 1.375rem; font-weight: 600; }
+.ar-figures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ar-figures figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.ar-planche { width: 100%; height: auto; }
+.ar-planche .peau { fill: var(--peau); stroke: var(--encre-planche); stroke-width: 1.5; }
+.ar-planche .cheveux { fill: var(--cheveux); stroke: var(--encre-planche); stroke-width: 1.5; }
+.ar-planche .muscle { stroke: var(--encre-planche); stroke-width: 1.5; fill-opacity: 0.62; cursor: pointer; }
+.ar-planche .muscle.choisi { stroke: var(--encre); stroke-width: 5; }
+.n-aucun { fill: var(--n-aucun); background: var(--n-aucun); } .n-faible, .n-retard { fill: var(--n-faible); background: var(--n-faible); }
+.n-modere { fill: var(--n-modere); background: var(--n-modere); } .n-optimal, .n-equilibre { fill: var(--n-optimal); background: var(--n-optimal); }
+.n-eleve, .n-avance { fill: var(--n-eleve); background: var(--n-eleve); }
+.ar-details { margin: 0; font-size: 0.8125rem; }
+
+/* ---- Barre du bas ---------------------------------------------------------------------------------- */
+.ar-barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  padding: 1.25rem 0.75rem max(0.5rem, env(safe-area-inset-bottom)); pointer-events: none;
+  background: linear-gradient(transparent, var(--fond) 45%); }
+.ar-barre-bas > * { pointer-events: auto; }
+.ar-rond { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: var(--rayon); border: 1px solid var(--trait);
+  background: var(--surface); color: var(--encre); cursor: pointer; flex: none; box-shadow: 0 4px 14px rgba(42, 31, 23, 0.08); }
+.ar-rond.on { background: var(--encre); color: var(--surface); border-color: var(--encre); }
+.ar-capsule { flex: 1; display: flex; padding: 0.25rem; border-radius: var(--rayon); border: 1px solid var(--trait);
+  background: var(--surface); box-shadow: 0 4px 14px rgba(42, 31, 23, 0.08); }
+.ar-onglet { flex: 1; display: grid; place-items: center; height: 2.75rem; border: 0; border-radius: 2px; background: none; color: var(--encre);
+  cursor: pointer; transition: background 0.2s; }
+.ar-onglet.on { background: var(--encre); color: var(--surface); }
+.ar-onglet .ic, .ar-rond .ic { width: 1.6rem; height: 1.6rem; }
+
+@media (min-width: 46rem) {
+  .ar-defile, .ar-tete, .ar-chiffres, .ar-barre-bas, .ar-onglets-haut { max-width: 44rem; margin-inline: auto; width: 100%; }
+  .ar-frise-contenu { max-width: 44rem; margin: 0 auto; }
+}

@@ -1,0 +1,21 @@
+/* Styles de la carte d'Hôrai (le résumé de la journée). */
+.horai-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.horai-liste li { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.6rem 0.8rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.horai-liste .god-icon { width: 1.6rem; height: 1.6rem; margin-top: 0.1rem; }
+.horai-liste div { display: grid; gap: 0.1rem; }
+.horai-titre { font-weight: 600; }
+.horai-texte { color: var(--muted); font-size: 0.9375rem; }
+.horai-auto { font-size: 0.875rem; color: var(--muted); }
+
+/* L'agenda */
+.horai-agenda { display: grid; gap: 0.5rem; margin-top: 0.8rem; }
+.horai-jours { display: grid; gap: 0.6rem; }
+.horai-jour { margin: 0 0 0.25rem; font-weight: 600; font-size: 0.9375rem; }
+.horai-rdv { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.horai-rdv li { display: flex; gap: 0.7rem; align-items: center; padding: 0.45rem 0.8rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.horai-heure { min-width: 4.2rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.horai-quoi { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.horai-source { font-size: 0.75rem; color: var(--muted); }
+.horai-google { margin: 0; font-size: 0.8125rem; color: var(--muted); }

@@ -1,0 +1,9 @@
+/* Styles de la carte d'Athéna (savoir). */
+.athena-ia { margin: 0; font-size: 0.8125rem; color: var(--muted); }
+.athena-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.athena-liste li { display: grid; gap: 0.2rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-small);
+  background: var(--surface); min-width: 0; }
+.athena-sorte { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.athena-question { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.athena-reponse { margin: 0; overflow-wrap: anywhere; }
+.athena-s-calcul .athena-reponse, .athena-s-conversion .athena-reponse { font-variant-numeric: tabular-nums; font-size: 1.125rem; }

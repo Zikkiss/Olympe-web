@@ -1,0 +1,121 @@
+/* Orphée, l'appli (appli.html?dieu=orphee, --appli orphee) : la musique.
+   Lie-de-vin profond, or de la lyre ; Fraunces (titres) et Inter (texte) ; sombre d'abord,
+   clair « parchemin » (automatique, ou dans les réglages). */
+
+@font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url("polices/Fraunces-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("polices/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("polices/Inter-SemiBold.woff") format("woff"); }
+
+/* ---- Couleurs : sombre d'abord ---------------------------------------------------------------- */
+:root {
+  --fond: #1A0911; --surface: #2A121D; --surface-2: #3A1A28; --encre: #FBEFE6; --pale: #CDAFB8; --trait: #4A2535;
+  --accent: #E8B14A; --accent-encre: #1A0911; --danger: #FF8A73;
+  --police: "Inter", ui-sans-serif, system-ui, sans-serif; --police-titre: "Fraunces", Georgia, serif;
+  --or-halo: radial-gradient(90% 60% at 50% 0%, #4A1C30 0%, #1A0911 70%); --or-piste: #4A2535; --or-ombre: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --fond: #FAF3EA; --surface: #FFFFFF; --surface-2: #F1E4D6; --encre: #3A1222; --pale: #7A5966; --trait: #E6D3C4;
+    --accent: #8E2C4B; --accent-encre: #FFFFFF; --danger: #B3261E;
+    --or-halo: radial-gradient(90% 60% at 50% 0%, #F4DCC4 0%, #FAF3EA 70%); --or-piste: #E6D3C4; --or-ombre: rgba(58, 18, 34, 0.18);
+    color-scheme: light;
+  }
+}
+:root[data-theme="clair"] {
+  --fond: #FAF3EA; --surface: #FFFFFF; --surface-2: #F1E4D6; --encre: #3A1222; --pale: #7A5966; --trait: #E6D3C4;
+  --accent: #8E2C4B; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --or-halo: radial-gradient(90% 60% at 50% 0%, #F4DCC4 0%, #FAF3EA 70%); --or-piste: #E6D3C4; --or-ombre: rgba(58, 18, 34, 0.18);
+  color-scheme: light;
+}
+
+/* ---- Écran -------------------------------------------------------------------------------------- */
+body { background: var(--or-halo) var(--fond); background-repeat: no-repeat; }
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic.plein { fill: currentColor; }
+.or-ecran { display: flex; flex-direction: column; min-height: 100dvh; }
+.or-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.or-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.5rem; font-family: var(--police-titre); font-size: 1.5rem; font-weight: 600; }
+.or-defile { flex: 1; padding: 0.25rem 1.25rem 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.or-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.or-ib:hover { background: var(--surface-2); }
+.or-ib.plein { background: var(--accent); color: var(--accent-encre); }
+.or-ib.grand { width: 3.5rem; height: 3.5rem; }
+.or-ib.grand .ic { width: 1.9rem; height: 1.9rem; }
+.or-petit { font-size: 0.8125rem; color: var(--pale); margin: 0; }
+.centre { text-align: center; }
+.or-h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-size: 1.125rem; font-weight: 600; }
+.or-large { width: 100%; }
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.socle-btn .ic { width: 1.1rem; height: 1.1rem; }
+
+/* ---- Accueil (pas relié) -------------------------------------------------------------------------- */
+.or-accueil { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 3rem 0.5rem 1rem; text-align: center; }
+.or-astre { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); }
+.or-astre .ic { width: 2.5rem; height: 2.5rem; }
+
+/* ---- Relier Spotify --------------------------------------------------------------------------------- */
+.or-relier { display: flex; flex-direction: column; gap: 0.7rem; padding: 1.1rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--trait); }
+.or-relier .or-h2 { margin: 0; }
+.or-etape { margin: 0; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.or-etapes { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9375rem; line-height: 1.45; }
+.or-etapes a { color: var(--accent); font-weight: 600; }
+.or-copier { display: inline-block; margin-top: 0.25rem; padding: 0.35rem 0.6rem; border: 1px dashed var(--trait); border-radius: 10px; background: var(--fond);
+  color: var(--encre); cursor: copy; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.or-copier code { font: 0.8125rem ui-monospace, monospace; }
+.or-erreur { margin: 0; color: var(--danger); font-size: 0.875rem; }
+.or-coller summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.or-coller > * + * { margin-top: 0.5rem; }
+.or-lien { align-self: center; min-height: 2.75rem; border: 0; background: none; color: var(--pale); font: inherit; font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
+a.socle-btn { text-decoration: none; }
+
+/* ---- Lecteur ------------------------------------------------------------------------------------- */
+.or-lecteur { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.or-disque { width: min(78vw, 20rem); aspect-ratio: 1; margin-top: 0.5rem; }
+.or-pochette { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 48px var(--or-ombre); }
+.or-pochette.vide { display: grid; place-items: center; background: var(--surface); border: 1px solid var(--trait); color: var(--accent); }
+.or-pochette.vide .ic { width: 35%; height: 35%; stroke-width: 1.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .or-lecteur .or-pochette { transition: transform 0.4s ease; transform: scale(0.94); }
+  .or-lecteur.joue .or-pochette { transform: scale(1); }
+}
+.or-titres { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; width: 100%; text-align: center; }
+.or-titre { max-width: 100%; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.or-artiste { font-size: 1.0625rem; color: var(--accent); font-weight: 600; }
+.or-progres { width: 100%; height: 6px; border-radius: 3px; background: var(--or-piste); overflow: hidden; }
+.or-progres-fait { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.or-temps { display: flex; justify-content: space-between; width: 100%; margin-top: -0.5rem; font-size: 0.75rem; color: var(--pale); font-variant-numeric: tabular-nums; }
+.or-commandes { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+.or-lecture { display: grid; place-items: center; width: 4.75rem; height: 4.75rem; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-encre);
+  cursor: pointer; box-shadow: 0 10px 28px var(--or-ombre); }
+.or-lecture .ic { width: 2rem; height: 2rem; stroke-width: 2.6; }
+.or-lecture:focus-visible, .or-ib:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.or-volume { display: flex; align-items: center; gap: 0.75rem; width: 100%; color: var(--pale); }
+.or-volume .ic { width: 1.25rem; height: 1.25rem; }
+.or-volume input { flex: 1; accent-color: var(--accent); min-height: 2.75rem; }
+.or-appareil { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--trait); font-size: 0.8125rem; color: var(--pale); }
+.or-appareil .ic { width: 1rem; height: 1rem; color: var(--accent); }
+
+/* ---- Que veux-tu écouter ? ------------------------------------------------------------------------ */
+.or-chercher { display: flex; flex-direction: column; gap: 0.6rem; padding-bottom: env(safe-area-inset-bottom); }
+.or-champ { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.3rem 0.3rem 1rem; border: 1px solid var(--trait); border-radius: 999px;
+  background: var(--surface); color: var(--pale); }
+.or-champ:focus-within { outline: 2px solid var(--accent); }
+.or-champ input { flex: 1; min-width: 0; min-height: 2.75rem; border: 0; background: none; color: var(--encre); font-size: 1rem; }
+.or-champ input:focus { outline: none; }
+.or-champ .or-ib .ic { width: 1.2rem; height: 1.2rem; }
+.or-puces { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.or-puce { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 999px;
+  background: none; color: var(--encre); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.or-puce .ic { width: 0.95rem; height: 0.95rem; color: var(--pale); }
+.or-puce:hover { border-color: var(--accent); }
+.or-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.or-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.or-segments button.on { background: var(--encre); color: var(--fond); }
+
+@media (min-width: 46rem) {
+  .or-defile, .or-tete { max-width: 34rem; margin-inline: auto; width: 100%; }
+}

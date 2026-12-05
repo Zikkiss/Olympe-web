@@ -1,0 +1,48 @@
+/* Styles de la carte d'Hypnos (chargés avec sa carte). */
+
+.sleep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.sleep-moment {
+  display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+}
+.sleep-label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.sleep-time { font-size: 2.75rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.sleep-detail { font-size: 0.875rem; color: var(--muted); }
+.sleep-moment.is-night { border-left: 4px solid var(--night-2); }
+.sleep-moment.is-morning { border-left: 4px solid var(--light); }
+.sleep-moment.is-course { border-left: 4px solid var(--accent); }
+.sleep-ok { font-weight: 600; color: var(--accent); align-self: center; }
+
+/* Petits écrans */
+@media (max-width: 52rem) {
+  .sleep-grid { grid-template-columns: 1fr; }
+}
+
+/* Les cours d'un jour demandé */
+.sleep-cours { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.sleep-cours li {
+  display: grid; grid-template-columns: max-content 1fr; column-gap: 1rem; row-gap: 0.1rem; align-items: baseline;
+  padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-small);
+  background: var(--surface);
+}
+.sleep-cours-heure { grid-row: span 2; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; min-width: 9.5rem; }
+.sleep-cours-titre { font-weight: 600; }
+.sleep-cours-lieu { color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 560px) {
+  .sleep-cours li { grid-template-columns: 1fr; }
+  .sleep-cours-heure { grid-row: auto; }
+}
+
+/* ---- Mes nuits : 7 barres (durée), le trait pointillé = l'objectif ----------------------- */
+.sommeil-bloc { display: grid; gap: 0.4rem; }
+.nuits { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; height: 6.5rem; align-items: end; }
+.nuit { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 0.2rem; text-align: center; }
+.nuit-zone { position: relative; display: flex; align-items: flex-end; justify-content: center; }
+.nuit-barre { width: min(1.6rem, 70%); border-radius: 6px 6px 2px 2px; background: #8fa0ff; }
+.nuit-barre.courte { background: #ffb547; }
+.nuit-barre.estimee { opacity: 0.55; background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.35) 4px 7px); }
+.nuit-jour { font-size: 0.75rem; color: var(--muted); }
+.nuits-objectif { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--muted); pointer-events: none; }
+.sommeil-resume { margin: 0; font-size: 0.875rem; color: var(--muted); }
+.champ-select { padding: 0.55rem 0.7rem; font: inherit; color: var(--ink); background: var(--bg, transparent);
+  border: 1px solid var(--line); border-radius: var(--radius-small); }

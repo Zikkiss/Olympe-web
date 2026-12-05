@@ -1,0 +1,79 @@
+/* Le socle des applis des dieux (appli.html, socle.js) : page plein écran, écrans par-dessus,
+   panneaux du bas, alertes, toast. Les couleurs viennent de l'appli (dieux/<nom>/appli.css) :
+   --fond, --surface, --surface-2, --encre, --pale, --trait, --accent, --accent-encre, --danger, --police. */
+:root {
+  --fond: #f6f6f6; --surface: #ffffff; --surface-2: #ececec; --encre: #171717; --pale: #5f5f5f; --trait: #dcdcdc;
+  --accent: #333333; --accent-encre: #ffffff; --danger: #b3261e;
+  --police: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-titre: var(--police);
+  --rayon: 20px;
+  color-scheme: light dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--fond); color: var(--encre); font: 16px/1.5 var(--police); -webkit-tap-highlight-color: transparent;
+  font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.appli-racine { min-height: 100dvh; }
+.socle-attente { padding: 3rem 1.5rem; text-align: center; color: var(--pale); }
+
+/* ---- Boutons ---------------------------------------------------------------------------- */
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 1.1rem;
+  border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); font-weight: 600; cursor: pointer;
+  text-decoration: none; color: var(--encre); transition: filter 0.15s, background 0.15s; }
+.socle-btn:hover { filter: brightness(0.97); }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.socle-btn.texte { border: 0; background: none; color: var(--accent); padding: 0 0.75rem; }
+.socle-btn.fort { font-weight: 700; }
+.socle-btn.danger { color: var(--danger); }
+.socle-btn:disabled { opacity: 0.5; cursor: default; }
+.socle-icone { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; color: var(--encre); flex: none; }
+.socle-icone:hover { background: var(--surface-2); }
+.socle-icone svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Écran par-dessus (page) ---------------------------------------------------------------- */
+.socle-page { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--fond);
+  overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .socle-page { animation: socle-entre 0.22s ease-out; }
+  .socle-page.sort { animation: socle-sort 0.18s ease-in forwards; }
+}
+@keyframes socle-entre { from { transform: translateX(8%); opacity: 0; } }
+@keyframes socle-sort { to { transform: translateX(8%); opacity: 0; } }
+.socle-page-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem 0.5rem;
+  border-bottom: 1px solid var(--trait); background: var(--fond); }
+.socle-page-tete h1 { flex: 1; margin: 0; font-family: var(--police-titre); font-size: 1.25rem; font-weight: 700;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.socle-page-tete h1:focus { outline: none; }
+.socle-page-corps { flex: 1; overflow-y: auto; padding: 1rem 1rem calc(2.5rem + env(safe-area-inset-bottom)); display: flex;
+  flex-direction: column; gap: 0.9rem; }
+
+/* ---- Panneau du bas (feuille) --------------------------------------------------------------- */
+.socle-feuille { width: 100%; max-width: 34rem; max-height: 92dvh; margin: auto auto 0; padding: 0.5rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  border: 0; border-radius: 26px 26px 0 0; background: var(--surface); color: var(--encre); overflow-y: auto; }
+.socle-feuille::backdrop { background: rgba(0, 0, 0, 0.45); }
+@media (prefers-reduced-motion: no-preference) { .socle-feuille[open] { animation: socle-monte 0.22s ease-out; } }
+@keyframes socle-monte { from { transform: translateY(30%); opacity: 0; } }
+.socle-poignee { width: 2.5rem; height: 0.3rem; margin: 0.25rem auto 0.75rem; border-radius: 999px; background: var(--trait); }
+.socle-feuille h2 { margin: 0 0 0.75rem; font-family: var(--police-titre); font-size: 1.25rem; text-align: center; }
+
+/* ---- Alerte (confirmation) ------------------------------------------------------------------- */
+.socle-alerte, .socle-login { width: min(22rem, calc(100% - 2rem)); padding: 1.25rem; border: 0; border-radius: 24px;
+  background: var(--surface); color: var(--encre); }
+.socle-alerte::backdrop, .socle-login::backdrop { background: rgba(0, 0, 0, 0.45); }
+.socle-alerte p { margin: 0 0 1rem; }
+.socle-alerte-actions { display: flex; justify-content: flex-end; gap: 0.25rem; }
+.socle-login form { display: flex; flex-direction: column; gap: 0.75rem; }
+.socle-login h2 { margin: 0; }
+.socle-login input { min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--trait); border-radius: 12px;
+  background: var(--fond); font-size: 1.25rem; letter-spacing: 0.3em; text-align: center; }
+.socle-erreur { margin: 0; min-height: 1.2em; color: var(--danger); font-size: 0.875rem; }
+
+/* ---- Toast ------------------------------------------------------------------------------------ */
+.socle-toast { position: fixed; left: 50%; bottom: calc(6.5rem + env(safe-area-inset-bottom)); z-index: 50; transform: translateX(-50%);
+  max-width: calc(100% - 2rem); padding: 0.75rem 1.1rem; border-radius: 14px; background: var(--encre); color: var(--fond);
+  font-size: 0.9375rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); }

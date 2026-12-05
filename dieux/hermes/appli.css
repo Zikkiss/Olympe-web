@@ -1,0 +1,151 @@
+/* Hermès, l'appli (appli.html?dieu=hermes, --appli hermes) : les messages.
+   Bleu-vert du messager, corail pour ce qui est nouveau ; Inter Display (titres) et Inter (texte) ;
+   clair et sombre (automatique, ou dans les réglages). */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("polices/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("polices/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter Display"; font-weight: 700; font-display: swap; src: url("polices/InterDisplay-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : clair --------------------------------------------------------------------------- */
+:root {
+  --fond: #F1F6F6; --surface: #FFFFFF; --surface-2: #E1EDEC; --encre: #0E2A2E; --pale: #4D6A6E; --trait: #D2E2E1;
+  --accent: #0B6E7A; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --police: "Inter", ui-sans-serif, system-ui, sans-serif; --police-titre: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --he-nouveau: #D9572B; --he-avatar-l: 88%; --he-avatar-encre-l: 26%; --he-envoi: #FFF4E8; --he-envoi-trait: #F4C9A6; --he-badge-encre: #FFFFFF;
+  --he-nav-on: #0E2A2E; --he-nav-on-encre: #7FE0D6; --he-ombre: rgba(14, 42, 46, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #0A191B; --surface: #112326; --surface-2: #173034; --encre: #E6F3F2; --pale: #9DBDBF; --trait: #20393D;
+    --accent: #5CD3C7; --accent-encre: #0A191B; --danger: #FF8A73;
+    --he-nouveau: #FF8F66; --he-avatar-l: 28%; --he-avatar-encre-l: 86%; --he-envoi: #2A2019; --he-envoi-trait: #5A3D2A; --he-badge-encre: #0A191B;
+    --he-nav-on: #5CD3C7; --he-nav-on-encre: #0A191B; --he-ombre: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="sombre"] {
+  --fond: #0A191B; --surface: #112326; --surface-2: #173034; --encre: #E6F3F2; --pale: #9DBDBF; --trait: #20393D;
+  --accent: #5CD3C7; --accent-encre: #0A191B; --danger: #FF8A73;
+  --he-nouveau: #FF8F66; --he-avatar-l: 28%; --he-avatar-encre-l: 86%; --he-envoi: #2A2019; --he-envoi-trait: #5A3D2A; --he-badge-encre: #0A191B;
+  --he-nav-on: #5CD3C7; --he-nav-on-encre: #0A191B; --he-ombre: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+:root[data-theme="clair"] { color-scheme: light; }
+
+/* ---- Écrans ------------------------------------------------------------------------------------ */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.he-ecran { display: flex; flex-direction: column; height: 100dvh; }
+.he-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.he-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.25rem; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.he-defile { flex: 1; overflow-y: auto; padding: 0.25rem 1rem 7.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.he-defile > * { flex-shrink: 0; }
+.he-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.he-ib:hover { background: var(--surface-2); }
+.he-ib.plein { background: var(--accent); color: var(--accent-encre); }
+.he-ib.pale { color: var(--pale); }
+.he-ib.pale .ic { width: 1.2rem; height: 1.2rem; }
+.he-petit { font-size: 0.8125rem; color: var(--pale); }
+.centre { text-align: center; }
+.he-h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+.he-vide, .he-note { margin: 0.25rem 0; text-align: center; font-size: 0.875rem; color: var(--pale); }
+.he-note { font-size: 0.8125rem; }
+.he-note.erreur { color: var(--danger); }
+.he-large { width: 100%; }
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.socle-btn .ic { width: 1.15rem; height: 1.15rem; }
+
+/* ---- Accueil (rien de relié) ---------------------------------------------------------------------- */
+.he-accueil { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 1.5rem 1rem; border-radius: 22px; background: var(--surface);
+  border: 1px solid var(--trait); text-align: center; }
+.he-astre { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); }
+.he-astre .ic { width: 1.9rem; height: 1.9rem; }
+.he-accueil .he-h2 { margin: 0.4rem 0 0; }
+
+/* ---- Messages --------------------------------------------------------------------------------------- */
+.he-filtres { display: flex; gap: 0.4rem; }
+.he-filtre { min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--trait); border-radius: 999px; background: none; color: var(--encre);
+  font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.he-filtre.on { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+.he-liste { display: flex; flex-direction: column; }
+.he-message, .he-contact { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 4.25rem; padding: 0.6rem 0; border: 0;
+  border-bottom: 1px solid var(--trait); background: none; color: var(--encre); text-align: left; }
+.he-message { cursor: pointer; }
+.he-message:hover .he-nom { text-decoration: underline; }
+.he-avatar { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-weight: 600; font-size: 0.9375rem;
+  background: hsl(var(--teinte, 180) 45% var(--he-avatar-l)); color: hsl(var(--teinte, 180) 50% var(--he-avatar-encre-l)); }
+.he-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.he-ligne1 { display: flex; align-items: baseline; gap: 0.5rem; }
+.he-nom { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.he-quand { flex: none; font-size: 0.8125rem; color: var(--pale); font-variant-numeric: tabular-nums; }
+.he-objet { font-size: 0.875rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }
+.he-apercu { font-size: 0.875rem; color: var(--pale); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.he-canal { flex: none; color: var(--pale); }
+.he-canal .ic { width: 1.05rem; height: 1.05rem; }
+.he-message.non-lu .he-nom, .he-message.non-lu .he-quand { color: var(--he-nouveau); }
+.he-message.non-lu .he-apercu { color: var(--encre); }
+.he-message.non-lu .he-avatar { box-shadow: 0 0 0 2px var(--fond), 0 0 0 4px var(--he-nouveau); }
+
+/* ---- À envoyer ----------------------------------------------------------------------------------------- */
+.he-envoi { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem; border-radius: 20px; background: var(--he-envoi); border: 1px solid var(--he-envoi-trait); }
+.he-envoi p { margin: 0; }
+.he-corps { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+.he-corps.plein { font-size: 1.0625rem; }
+.he-actions { display: flex; gap: 0.5rem; margin-top: 0.35rem; }
+.he-actions .socle-btn { flex: 1; }
+
+/* ---- Lecture -------------------------------------------------------------------------------------------- */
+.he-lecture { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem; }
+.he-lecture-tete { display: flex; align-items: center; gap: 0.75rem; }
+.he-lecture .he-h2 { margin: 0; }
+
+/* ---- Contacts et réglages ------------------------------------------------------------------------------ */
+.he-contact.erreur .he-petit { color: var(--danger); }
+.he-pastille { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: var(--surface-2); color: var(--accent); }
+.he-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--pale); }
+.he-champ input, .he-champ select, .he-champ textarea { min-height: 3rem; padding: 0.6rem 0.85rem; border: 1px solid var(--trait); border-radius: 14px;
+  background: var(--surface); color: var(--encre); font: inherit; font-size: 1rem; width: 100%; }
+.he-champ textarea { resize: vertical; line-height: 1.45; }
+.he-bloc { padding: 0 1rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--trait); }
+.he-interrupteur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; cursor: pointer; }
+.he-interrupteur input { appearance: none; flex: none; position: relative; width: 3rem; height: 1.75rem; margin: 0; border-radius: 999px; background: var(--trait);
+  cursor: pointer; transition: background 0.2s; }
+.he-interrupteur input::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--surface);
+  box-shadow: 0 1px 3px var(--he-ombre); transition: transform 0.2s; }
+.he-interrupteur input:checked { background: var(--accent); }
+.he-interrupteur input:checked::after { transform: translateX(1.25rem); }
+.he-interrupteur input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .he-interrupteur input, .he-interrupteur input::after { transition: none; } }
+.he-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.he-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.he-segments button.on { background: var(--encre); color: var(--fond); }
+
+/* ---- Relier une messagerie --------------------------------------------------------------------------- */
+.he-relier { display: flex; flex-direction: column; gap: 0.6rem; }
+.he-aide { margin: -0.2rem 0 0; font-size: 0.8125rem; color: var(--pale); }
+.he-aide:empty { display: none; }
+.he-aide a { color: var(--accent); font-weight: 600; }
+.he-avance, .he-changer { display: flex; flex-direction: column; gap: 0.6rem; }
+.he-avance summary, .he-changer summary { min-height: 2.75rem; display: flex; align-items: center; font-size: 0.875rem; font-weight: 600; color: var(--accent); cursor: pointer; }
+.he-avance > * + *, .he-changer > * + * { margin-top: 0.6rem; }
+
+/* ---- Barre du bas ------------------------------------------------------------------------------------ */
+.he-barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  padding: 1.25rem 0.75rem max(0.6rem, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(transparent, var(--fond) 45%); }
+.he-barre-bas > * { pointer-events: auto; }
+.he-rond { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface);
+  color: var(--encre); cursor: pointer; flex: none; box-shadow: 0 6px 20px var(--he-ombre); }
+.he-rond.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.he-capsule { flex: 1; display: flex; padding: 0.25rem; border-radius: 30px; border: 1px solid var(--trait); background: var(--surface); box-shadow: 0 6px 20px var(--he-ombre); }
+.he-onglet { position: relative; flex: 1; display: grid; place-items: center; height: 2.75rem; border: 0; border-radius: 24px; background: none; color: var(--encre);
+  cursor: pointer; transition: background 0.2s; }
+.he-onglet.on { background: var(--he-nav-on); color: var(--he-nav-on-encre); }
+.he-onglet .ic, .he-rond .ic { width: 1.6rem; height: 1.6rem; }
+.he-badge { position: absolute; top: 0.2rem; left: calc(50% + 0.55rem); min-width: 1.2rem; height: 1.2rem; padding: 0 0.3rem; border-radius: 999px;
+  background: var(--he-nouveau); color: var(--he-badge-encre); font-size: 0.6875rem; font-weight: 600; line-height: 1.2rem; }
+
+@media (min-width: 46rem) {
+  .he-defile, .he-tete, .he-barre-bas { max-width: 40rem; margin-inline: auto; width: 100%; }
+}

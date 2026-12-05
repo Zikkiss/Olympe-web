@@ -1,0 +1,107 @@
+/* Styles de la carte d’Hélios (chargés avec sa carte). */
+
+/* ---- Carte d'Hélios : la maison ---------------------------------------------------------- */
+.rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.75rem; }
+.room {
+  position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.room::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(130% 100% at 50% -15%, var(--glow-color) 0%, color-mix(in srgb, var(--glow-color) 45%, transparent) 55%, transparent 95%);
+  opacity: var(--glow, 0);
+}
+.room.is-on { border-color: var(--light); color: var(--light-ink); background: #fff3dc;
+              box-shadow: 0 0 calc(var(--glow, 0) * 28px) color-mix(in srgb, var(--light) 55%, transparent); }
+.room-toggle {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%;
+  padding: 1rem 1rem 0.6rem; cursor: pointer; text-align: left; font: inherit; color: inherit; background: none; border: 0;
+}
+.room-toggle:focus-visible { outline-offset: -3px; }
+.room .sun { width: 2.2rem; height: 2.2rem; margin: -0.2rem 0 0.4rem -0.2rem; overflow: visible; }
+.sun .disc { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.sun .ray { stroke: #e08a00; stroke-width: 1.8; stroke-linecap: round; opacity: 0; transform-box: view-box; }
+.room.is-on .sun .disc { fill: #ffb020; fill-opacity: calc(0.3 + var(--level, 1) * 0.7); stroke: #e08a00; }
+.room.is-on .sun .ray { opacity: calc(0.45 + var(--level, 1) * 0.55); scale: calc(0.68 + var(--level, 1) * 0.5); }
+.room.is-on .sun .ray:nth-of-type(even) { opacity: clamp(0, (var(--level, 1) - 0.35) * 3, 1); }
+.room.is-on .sun { filter: drop-shadow(0 0 calc(var(--level, 1) * 7px) rgba(255, 170, 0, 0.85)); }
+.room .name { font-size: 1.15rem; font-weight: 600; }
+.room .state { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.room.is-on .state { color: inherit; opacity: 0.85; }
+.room .level { display: flex; padding: 0 1rem 0.85rem; }
+.room .level input { width: 100%; margin: 0; accent-color: #ffb547; }
+.room:not(.is-on) .level input { accent-color: var(--muted); opacity: 0.6; }
+
+/* Pièce dont les ampoules ne répondent pas : grisée, barrée d'un trait discret */
+.room.indisponible { border-style: dashed; }
+.room.indisponible .name { opacity: 0.6; }
+.room.indisponible .state { color: #ff9b93; font-weight: 600; }   /* lisible sur la nuit de la scène */
+.room.indisponible .sun { opacity: 0.4; }
+.room.indisponible .level input { opacity: 0.3; }
+.rooms-bloc { display: flex; flex-direction: column; gap: 0.6rem; }
+.rooms-erreur { margin: 0; color: #ff9b93; font-size: 0.9375rem; }
+.dots span.indisponible { border-style: dashed; opacity: 0.6; }
+
+/* ---- Couleurs ------------------------------------------------------------------------------ */
+.room.a-couleur { --glow-color: color-mix(in srgb, var(--teinte) 55%, transparent); }
+.room.is-on.a-couleur { border-color: var(--teinte); background: color-mix(in srgb, var(--teinte) 16%, #fffaf3);
+  box-shadow: 0 0 calc(var(--glow, 0) * 28px) color-mix(in srgb, var(--teinte) 50%, transparent); }
+.room.is-on.a-couleur .sun .disc { fill: var(--teinte); stroke: color-mix(in srgb, var(--teinte) 65%, #000); }
+.room.is-on.a-couleur .sun .ray { stroke: color-mix(in srgb, var(--teinte) 80%, #000); }
+.room.is-on.a-couleur .sun { filter: drop-shadow(0 0 calc(var(--level, 1) * 7px) var(--teinte)); }
+.room.is-on.a-couleur .level input { accent-color: var(--teinte); }
+.room-couleur {
+  position: absolute; top: 0.85rem; right: 0.85rem; width: 1.6rem; height: 1.6rem; padding: 0; cursor: pointer;
+  border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line);
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+.room-couleur:hover { transform: scale(1.08); }
+.roue {
+  position: relative; width: min(16rem, 70vw); aspect-ratio: 1; margin: 0.2rem auto 0.4rem; border-radius: 50%;
+  cursor: crosshair; touch-action: none;
+  background: radial-gradient(circle closest-side, #fff 0%, rgba(255, 255, 255, 0) 100%),
+              conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(10, 15, 40, 0.18);
+}
+.roue-repere {
+  display: none; position: absolute; width: 1.4rem; height: 1.4rem; translate: -50% -50%; border-radius: 50%;
+  border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.3); pointer-events: none;
+}
+.pastilles { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.pastille {
+  width: 2.2rem; height: 2.2rem; padding: 0; cursor: pointer; border-radius: 50%;
+  border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line);
+}
+.pastille:hover, .pastille:focus-visible { transform: scale(1.1); }
+.pastille.est-blanc { box-shadow: 0 0 0 1px var(--muted); }
+.blanc-choix { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; font-size: 0.8125rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pastille, .room-couleur { transition: transform 0.15s ease; }
+  .room::before { transition: opacity 0.35s ease; }
+  .room { transition: border-color 0.2s ease, box-shadow 0.35s ease, background-color 0.2s ease; }
+  .sun .ray { transition: opacity 0.3s ease, scale 0.3s ease; }
+}
+
+/* Téléphone : deux pièces par ligne, plus compactes */
+@media (max-width: 30rem) {
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .room-toggle { padding: 0.75rem 0.75rem 0.4rem; }
+  .room .sun { width: 1.8rem; height: 1.8rem; margin-bottom: 0.2rem; }
+  .room .name { font-size: 1rem; }
+  .room .state { font-size: 0.8125rem; }
+  .room .level { padding: 0 0.75rem 0.7rem; }
+  .room-couleur { top: 0.6rem; right: 0.6rem; width: 1.4rem; height: 1.4rem; }
+}
+
+/* « Tout allumer » / « Tout éteindre » au-dessus des pièces */
+.tout-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.tout-segments { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; min-width: min(20rem, 100%);
+  border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 60%, transparent); }
+.tout-segment { padding: 0.45rem 0.9rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+  font: inherit; font-size: 0.9375rem; cursor: pointer; }
+.tout-segment:hover { color: var(--ink); }
+.tout-segment.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.2); }
+.tout-segment:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tout-compte { font-size: 0.875rem; color: var(--muted); }
+@media (max-width: 30rem) { .tout-segments { flex: 1; } }

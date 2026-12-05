@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a2370">
+  <title>Olympe</title>
+  <link id="favicon" rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="navigateur/pont.js"></script>
+  <script src="static/icons.js" defer></script>
+  <script src="static/app.js" defer></script>
+</head>
+<body>
+  <div id="reveil" class="reveil" role="status" aria-live="polite">
+    <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M8 52 32 10l24 42z" fill="#2f4fe0"/><path d="M22 52 32 34l10 18z" fill="#ffb547"/></svg>
+    <p class="reveil-titre">Olympe se réveille…</p>
+    <p class="reveil-etape">Chargement…</p>
+    <p class="reveil-note">La première fois, quelques secondes : ensuite, Olympe marche même sans réseau.</p>
+  </div>
+  <style>
+    .reveil { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: .4rem;
+      background: #0d1440; color: #e8ecf6; font-family: system-ui, sans-serif; text-align: center; padding: 1.5rem; }
+    .reveil p { margin: 0; } .reveil-titre { font-size: 1.3rem; font-weight: 600; }
+    .reveil-etape { color: #ffd37a; } .reveil-note { max-width: 22rem; font-size: .85rem; color: #aab3d9; }
+    .reveil.erreur .reveil-etape { color: #ff9b93; }
+  </style>
+  <!-- Iris : l'interface d'Olympe, comme une messagerie. En haut, toute la conversation
+       (elle défile vers le haut). En bas, toujours visibles : la carte du dieu qui vient
+       d'agir (l'accueil au repos) avec le rail « En cours », puis la barre de saisie.
+       La carte se replie en une ligne pour laisser la place à la conversation. -->
+  <div class="app">
+    <header class="top">
+      <h1><svg id="logo" class="logo" viewBox="0 0 32 32" aria-hidden="true"><path class="lf-n" d="M15.4 6.2L3 27h8.3z"/><path class="lf-b" d="M16.6 6.2l3.3 11.4L28.9 27z"/><path class="lf-c" d="M15.9 7.8l-3.6 18.6 6.6-8z"/><path class="lf-c" d="M19.6 19.2L13.4 27h14.2z"/><circle class="lf-a" cx="16" cy="4.2" r="1.9"/></svg><span id="nom-appli">Olympe</span> <span id="version" class="version"></span></h1>
+      <div class="top-actions">
+        <p id="invite-badge" class="invite-badge" hidden></p>
+        <p id="status" class="status" role="status">Connexion en cours…</p>
+        <button id="menu-btn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+          <span class="menu-texte">Dieux</span>
+        </button>
+        <nav id="menu" class="menu" aria-label="Ouvrir un dieu" hidden></nav>
+        <!-- Appli autonome avec un thème (appli.css) : automatique, clair ou sombre -->
+        <button id="theme-btn" class="btn ghost icon-btn" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <button id="reglages-btn" class="btn ghost icon-btn" type="button" aria-label="Réglages d’Iris" title="Réglages d’Iris">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Un minuteur ou un réveil qui sonne : bandeau + bip, jusqu'à « stop » ou « Arrêter » -->
+    <div id="sonnerie" class="sonnerie" role="alert" hidden></div>
+
+    <!-- Toute la conversation : le plus récent en bas, juste au-dessus de la carte -->
+    <section id="fil" class="fil" aria-label="Conversation avec Olympe" tabindex="-1">
+      <ol id="log" class="log" aria-live="polite"></ol>
+    </section>
+
+    <div class="dock">
+      <main id="main" class="main">
+        <section id="stage" class="stage" aria-live="polite" aria-labelledby="stage-title">
+          <div class="rainbow" aria-hidden="true"></div>
+          <div class="stage-head">
+            <h2 id="stage-title"></h2>
+            <div class="stage-actions">
+              <button id="home" class="btn ghost" type="button" hidden>Retour à l’accueil</button>
+              <button id="replier" class="btn ghost icon-btn replier" type="button" aria-expanded="true"
+                      aria-controls="stage-body rail-zone" aria-label="Replier la carte" title="Replier la carte">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="stage-body" class="stage-body"></div>
+        </section>
+
+        <aside id="rail-zone" class="rail" aria-labelledby="rail-title">
+          <h2 id="rail-title" class="rail-title">En cours</h2>
+          <div id="rail" class="rail-list"></div>
+        </aside>
+      </main>
+
+      <form id="form" class="composer" autocomplete="off">
+        <label class="visually-hidden" for="text">Ta commande</label>
+        <input id="text" type="text" maxlength="500"
+               placeholder="Parle ou écris à Olympe, par exemple : quel temps demain ?">
+        <button id="mic" class="round" type="button" aria-label="Parler à Olympe" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button class="btn primary" type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Écran du code PIN : affiché par app.js quand le serveur le demande -->
+  <section id="login" class="login" hidden aria-labelledby="login-title">
+    <form id="login-form" class="login-card" autocomplete="off">
+      <svg class="logo login-logo" viewBox="0 0 32 32" aria-hidden="true"><path class="lf-n" d="M15.4 6.2L3 27h8.3z"/><path class="lf-b" d="M16.6 6.2l3.3 11.4L28.9 27z"/><path class="lf-c" d="M15.9 7.8l-3.6 18.6 6.6-8z"/><path class="lf-c" d="M19.6 19.2L13.4 27h14.2z"/><circle class="lf-a" cx="16" cy="4.2" r="1.9"/></svg>
+      <h2 id="login-title">Code d’accès</h2>
+      <p class="login-help">Saisis ton code : le code PIN, ou le code invité qu’on t’a donné. Cet appareil s’en souviendra.</p>
+      <label for="pin" class="visually-hidden">Code PIN</label>
+      <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="12"
+             autocomplete="current-password" required>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <button class="btn primary" type="submit">Se connecter</button>
+    </form>
+  </section>
+</body>
+</html>

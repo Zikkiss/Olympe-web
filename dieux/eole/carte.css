@@ -1,0 +1,39 @@
+/* Styles de la carte d’Éole (chargés avec sa carte). */
+
+/* ---- Carte d'Éole : la météo ---------------------------------------------------------- */
+.wx-main { display: flex; flex-wrap: wrap; gap: 1.5rem 2.25rem; align-items: center; }
+.wx-art { width: 7.5rem; height: 7.5rem; flex: none; }
+.wx-temp { display: flex; flex-direction: column; }
+.wx-temp .deg { font-size: 4.25rem; font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+.wx-temp .deg .sep { color: var(--muted); }
+.wx-temp .what { font-size: 1.35rem; font-weight: 500; }
+.wx-side { margin-left: auto; display: flex; flex-direction: column; gap: 0.6rem; min-width: 14rem; }
+.advice { padding: 0.7rem 1rem; border-radius: 12px; background: #ffb547; color: #3d2400; }
+.advice b { display: block; font-size: 1.05rem; }
+.advice.calm { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.kv { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9375rem; }
+.kv span:first-child { color: var(--muted); }
+.wx-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.55rem; margin-top: auto; }
+.wx-day {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 0.7rem 0.3rem;
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 0.9375rem;
+}
+.wx-day.is-focus { background: rgba(255, 255, 255, 0.16); border-color: var(--light); }
+.wx-day .d { color: var(--muted); font-size: 0.8125rem; }
+.wx-day.is-focus .d { color: var(--ink); }
+.wx-day svg { width: 1.9rem; height: 1.9rem; }
+.wx-day .lo { color: var(--muted); font-size: 0.8125rem; }
+.wx-day .bar { width: 100%; }
+.wx-day .bar > span { background: #8fa0ff; }
+.wx { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wx .cloud { stroke: var(--ink); }
+.wx .sunc { stroke: var(--light); }
+.wx .drop { stroke: #8fa0ff; }
+.wx .flake { stroke: #c9d2ff; }
+.wx .bolt { stroke: var(--light); }
+
+/* Petits écrans */
+@media (max-width: 52rem) {
+  .wx-side { margin-left: 0; }
+  .wx-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

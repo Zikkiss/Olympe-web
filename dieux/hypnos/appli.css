@@ -1,0 +1,170 @@
+/* Hypnos, l'appli (appli.html?dieu=hypnos, --appli hypnos) : la nuit.
+   Indigo profond, lavande, étoile ambre ; Fraunces (heures, titres) et Inter (texte) ; sombre d'abord,
+   clair « aube » (automatique, ou dans les réglages). */
+
+@font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url("polices/Fraunces-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("polices/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("polices/Inter-SemiBold.woff") format("woff"); }
+
+/* ---- Couleurs : clair (l'aube) ------------------------------------------------------------------- */
+:root {
+  --fond: #F3F2FA; --surface: #FFFFFF; --surface-2: #E7E6F6; --encre: #1A2370; --pale: #5B6094; --trait: #DAD8EE;
+  --accent: #2B3AA8; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --police: "Inter", ui-sans-serif, system-ui, sans-serif; --police-titre: "Fraunces", Georgia, serif;
+  --hy-etoile: #B86E00; --hy-piste: #DAD8EE; --hy-sommeil: #2B3AA8; --hy-ciel: linear-gradient(180deg, #E4E3FA 0%, #F3F2FA 100%);
+  --hy-barre: #6E78D8; --hy-court: #D98A1F; --hy-nav-on: #1A2370; --hy-nav-on-encre: #FFC46B; --hy-ombre: rgba(26, 35, 112, 0.12);
+}
+:root:not([data-theme="clair"]) {
+  --fond: #0B0F2E; --surface: #141A45; --surface-2: #1C2358; --encre: #EEF0FF; --pale: #A3A9DB; --trait: #262E66;
+  --accent: #FFB547; --accent-encre: #0B0F2E; --danger: #FF8A73;
+  --hy-etoile: #FFC46B; --hy-piste: #262E66; --hy-sommeil: #8C95F2; --hy-ciel: radial-gradient(120% 80% at 50% 100%, #1C2358 0%, #0B0F2E 70%);
+  --hy-barre: #8C95F2; --hy-court: #FFB547; --hy-nav-on: #FFB547; --hy-nav-on-encre: #0B0F2E; --hy-ombre: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --fond: #F3F2FA; --surface: #FFFFFF; --surface-2: #E7E6F6; --encre: #1A2370; --pale: #5B6094; --trait: #DAD8EE;
+    --accent: #2B3AA8; --accent-encre: #FFFFFF; --danger: #B3261E;
+    --hy-etoile: #B86E00; --hy-piste: #DAD8EE; --hy-sommeil: #2B3AA8; --hy-ciel: linear-gradient(180deg, #E4E3FA 0%, #F3F2FA 100%);
+    --hy-barre: #6E78D8; --hy-court: #D98A1F; --hy-nav-on: #1A2370; --hy-nav-on-encre: #FFC46B; --hy-ombre: rgba(26, 35, 112, 0.12);
+    color-scheme: light;
+  }
+}
+:root[data-theme="clair"] { color-scheme: light; }
+
+/* ---- Écrans ------------------------------------------------------------------------------------ */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hy-ecran { display: flex; flex-direction: column; height: 100dvh; }
+.hy-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.hy-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.25rem; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 600; letter-spacing: -0.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hy-defile { flex: 1; overflow-y: auto; padding: 0.25rem 1rem 7.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.hy-defile > * { flex-shrink: 0; }
+.hy-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.hy-ib:hover { background: var(--surface-2); }
+.hy-petit { font-size: 0.8125rem; color: var(--pale); }
+.centre { text-align: center; }
+.hy-h2 { margin: 0.75rem 0 0; font-family: var(--police-titre); font-size: 1.125rem; font-weight: 600; }
+.hy-vide, .hy-note { margin: 0.25rem 0; text-align: center; font-size: 0.875rem; color: var(--pale); }
+.hy-note { font-size: 0.8125rem; }
+.hy-or { font-size: 0.875rem; font-weight: 600; color: var(--hy-etoile); }
+.hy-large { width: 100%; }
+.hy-nom { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hy-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+label.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; }
+label.socle-btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Accueil ------------------------------------------------------------------------------------- */
+.hy-accueil { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 2.5rem 0.5rem 1rem; text-align: center; }
+.hy-titre { margin: 0.5rem 0 0; font-family: var(--police-titre); font-size: 1.5rem; font-weight: 600; }
+.hy-astre { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--surface-2); color: var(--hy-etoile); }
+.hy-astre .ic { width: 2.25rem; height: 2.25rem; }
+.hy-astre.grand { width: 6rem; height: 6rem; margin: 1rem auto 0; }
+.hy-astre.grand .ic { width: 3rem; height: 3rem; }
+
+/* ---- Ce soir : l'arc de la nuit ---------------------------------------------------------------------- */
+.hy-hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 1rem 1rem 1.1rem; border-radius: 28px;
+  background: var(--hy-ciel); border: 1px solid var(--trait); overflow: hidden; }
+.hy-arc { width: min(100%, 22rem); height: auto; display: block; }
+.hy-arc path { fill: none; stroke-linecap: round; }
+.hy-arc .piste { stroke: var(--hy-piste); stroke-width: 10; }
+.hy-arc .sommeil { stroke: var(--hy-sommeil); stroke-width: 10; }
+.hy-arc .etoile { fill: var(--hy-etoile); opacity: 0.8; }
+.hy-arc .maintenant { fill: var(--hy-etoile); stroke: var(--fond); stroke-width: 3; }
+.hy-hero-centre { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; margin-top: -5.5rem; text-align: center; }
+.hy-hero.nuit .hy-hero-centre { margin-top: 0.75rem; }
+.hy-gros { font-family: var(--police-titre); font-size: 3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.hy-hero-bas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: 100%; margin-top: 1.1rem; padding-top: 0.9rem;
+  border-top: 1px solid var(--trait); text-align: center; }
+.hy-hero-bas > div { display: flex; flex-direction: column; min-width: 0; }
+.hy-hero-bas strong { font-family: var(--police-titre); font-size: 1.125rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- Cartes (premier cours, réveil) ------------------------------------------------------------------ */
+.hy-carte { display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--trait); }
+.hy-carte.fait .hy-pastille { background: var(--accent); color: var(--accent-encre); }
+.hy-pastille { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 14px; display: grid; place-items: center; background: var(--surface-2); color: var(--encre); }
+.hy-pastille .ic { width: 1.3rem; height: 1.3rem; }
+.hy-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.hy-actions .socle-btn { min-height: 2.5rem; }
+
+/* ---- Interrupteurs ------------------------------------------------------------------------------------- */
+.hy-auto { display: flex; flex-direction: column; border-radius: 20px; background: var(--surface); border: 1px solid var(--trait); padding: 0 1rem; }
+.hy-interrupteur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; cursor: pointer; }
+.hy-auto .hy-interrupteur + .hy-interrupteur { border-top: 1px solid var(--trait); }
+.hy-interrupteur input { appearance: none; flex: none; position: relative; width: 3rem; height: 1.75rem; margin: 0; border-radius: 999px; background: var(--hy-piste);
+  cursor: pointer; transition: background 0.2s; }
+.hy-interrupteur input::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--surface);
+  box-shadow: 0 1px 3px var(--hy-ombre); transition: transform 0.2s; }
+.hy-interrupteur input:checked { background: var(--accent); }
+.hy-interrupteur input:checked::after { transform: translateX(1.25rem); }
+.hy-interrupteur input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hy-interrupteur input, .hy-interrupteur input::after { transition: none; } }
+
+/* ---- Semaine ------------------------------------------------------------------------------------------- */
+.hy-jours { display: flex; flex-direction: column; }
+.hy-jour { display: flex; align-items: center; gap: 0.85rem; width: 100%; min-height: 4rem; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--trait);
+  background: none; color: var(--encre); text-align: left; cursor: pointer; }
+.hy-jour:hover .hy-nom { text-decoration: underline; }
+.hy-date { flex: none; width: 2.75rem; display: flex; flex-direction: column; align-items: center; padding: 0.3rem 0; border-radius: 14px; background: var(--surface-2); }
+.hy-date strong { font-family: var(--police-titre); font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
+.hy-jour.libre .hy-date { background: none; border: 1px dashed var(--trait); }
+.hy-heures { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; font-variant-numeric: tabular-nums; }
+.hy-heures .ic { width: 0.95rem; height: 0.95rem; margin-right: 0.25rem; vertical-align: -0.12rem; }
+.hy-lever { font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 600; }
+.hy-regle { color: var(--hy-etoile); }
+.hy-regle .ic { width: 1.1rem; height: 1.1rem; }
+.hy-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding: 1rem; border-radius: 20px; background: var(--surface-2); }
+.hy-duo > div { display: flex; flex-direction: column; }
+.hy-duo strong { font-family: var(--police-titre); font-size: 1.75rem; font-weight: 600; }
+.hy-cours { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-direction: column; }
+.hy-cours li { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.65rem 0 0.65rem 0.9rem; border-left: 3px solid var(--hy-sommeil); margin-bottom: 0.4rem; }
+.hy-cours-heure { font-size: 0.8125rem; font-weight: 600; color: var(--hy-etoile); font-variant-numeric: tabular-nums; }
+
+/* ---- Nuits --------------------------------------------------------------------------------------------- */
+.hy-graphe { padding: 1rem 1rem 0.75rem; border-radius: 24px; background: var(--surface); border: 1px solid var(--trait); }
+.hy-zone { position: relative; display: flex; align-items: flex-end; gap: 0.6rem; height: 11rem; }
+.hy-col { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.hy-barre { display: block; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--hy-barre); }
+.hy-barre.courte { background: var(--hy-court); }
+.hy-barre.estimee { opacity: 0.5; }
+.hy-objectif { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--hy-etoile); z-index: 1; }
+.hy-objectif span { position: absolute; right: 0; top: -1.35rem; font-size: 0.75rem; font-weight: 600; color: var(--hy-etoile); }
+.hy-axe { display: flex; gap: 0.6rem; margin-top: 0.4rem; }
+.hy-axe span { flex: 1; text-align: center; font-size: 0.75rem; color: var(--pale); }
+.hy-bilan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.hy-bilan > div { display: flex; flex-direction: column; padding: 0.75rem; border-radius: 18px; background: var(--surface-2); min-width: 0; }
+.hy-bilan strong { font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.hy-liste { display: flex; flex-direction: column; }
+.hy-ligne { display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: 0.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--trait); }
+.hy-ligne strong { font-family: var(--police-titre); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hy-ligne strong.court { color: var(--hy-court); }
+
+/* ---- Formulaires ------------------------------------------------------------------------------------ */
+.hy-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem; }
+.hy-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--pale); }
+.hy-champ-ligne { display: flex; align-items: center; gap: 0.5rem; }
+.hy-champ input, .hy-champ select { flex: 1; min-width: 0; width: 100%; min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 14px;
+  background: var(--surface); color: var(--encre); font-size: 1rem; }
+.hy-aide { font-size: 0.75rem; }
+.hy-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.hy-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.hy-segments button.on { background: var(--encre); color: var(--fond); }
+
+/* ---- Barre du bas ------------------------------------------------------------------------------------ */
+.hy-barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  padding: 1.25rem 0.75rem max(0.6rem, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(transparent, var(--fond) 45%); }
+.hy-barre-bas > * { pointer-events: auto; }
+.hy-rond { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface);
+  color: var(--encre); cursor: pointer; flex: none; box-shadow: 0 6px 20px var(--hy-ombre); }
+.hy-rond.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.hy-capsule { flex: 1; display: flex; padding: 0.25rem; border-radius: 30px; border: 1px solid var(--trait); background: var(--surface); box-shadow: 0 6px 20px var(--hy-ombre); }
+.hy-onglet { flex: 1; display: grid; place-items: center; height: 2.75rem; border: 0; border-radius: 24px; background: none; color: var(--encre); cursor: pointer;
+  transition: background 0.2s; }
+.hy-onglet.on { background: var(--hy-nav-on); color: var(--hy-nav-on-encre); }
+.hy-onglet .ic, .hy-rond .ic { width: 1.6rem; height: 1.6rem; }
+
+@media (min-width: 46rem) {
+  .hy-defile, .hy-tete, .hy-barre-bas { max-width: 40rem; margin-inline: auto; width: 100%; }
+}

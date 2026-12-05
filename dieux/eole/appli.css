@@ -1,0 +1,138 @@
+/* Éole, l'appli (appli.html?dieu=eole, --appli eole) : la météo.
+   Le ciel change avec le temps (clair, nuageux, pluie, neige, orage, brume) ; Inter Display (températures) et Inter ;
+   clair « jour » et sombre « nuit » (automatique, ou dans les réglages). */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("polices/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("polices/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter Display"; font-weight: 700; font-display: swap; src: url("polices/InterDisplay-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : clair (le jour) ------------------------------------------------------------------- */
+:root {
+  --fond: #EEF5FC; --surface: rgba(255, 255, 255, 0.78); --surface-2: #DCEAF8; --encre: #0D2440; --pale: #4A6382; --trait: rgba(13, 36, 64, 0.12);
+  --accent: #1F6FC4; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --police: "Inter", ui-sans-serif, system-ui, sans-serif; --police-titre: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --eo-soleil: #F2A516; --eo-nuage: #5F7894; --eo-pluie: #1F6FC4; --eo-neige: #7FB2E5; --eo-eclair: #E0A100;
+  --eo-ciel-clair: linear-gradient(180deg, #9DD0FF 0%, #EEF5FC 62%); --eo-ciel-nuageux: linear-gradient(180deg, #C6D3E2 0%, #EEF2F7 62%);
+  --eo-ciel-pluie: linear-gradient(180deg, #9FB2C8 0%, #E7EDF4 62%); --eo-ciel-neige: linear-gradient(180deg, #DCE8F5 0%, #F5F8FC 62%);
+  --eo-ciel-orage: linear-gradient(180deg, #8C93AE 0%, #E3E5EE 62%); --eo-ciel-brume: linear-gradient(180deg, #D5DBE2 0%, #F1F3F6 62%);
+  --eo-plage: linear-gradient(90deg, #5BB0F0, #F2A516); --eo-ombre: rgba(13, 36, 64, 0.1);
+  --eo-fort: #FFE3D4; --eo-fort-encre: #8A2E00; --eo-moyen: #FFF1C9; --eo-moyen-encre: #6B4A00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #081324; --surface: rgba(20, 36, 60, 0.72); --surface-2: #16294A; --encre: #E8F1FC; --pale: #A3B8D3; --trait: rgba(232, 241, 252, 0.12);
+    --accent: #7CC0FF; --accent-encre: #081324; --danger: #FF8A73;
+    --eo-soleil: #FFC845; --eo-nuage: #A9BBD2; --eo-pluie: #7CC0FF; --eo-neige: #CFE4FA; --eo-eclair: #FFD166;
+    --eo-ciel-clair: linear-gradient(180deg, #123A6B 0%, #081324 62%); --eo-ciel-nuageux: linear-gradient(180deg, #243650 0%, #081324 62%);
+    --eo-ciel-pluie: linear-gradient(180deg, #1D2E46 0%, #081324 62%); --eo-ciel-neige: linear-gradient(180deg, #2A3C58 0%, #081324 62%);
+    --eo-ciel-orage: linear-gradient(180deg, #2A2845 0%, #081324 62%); --eo-ciel-brume: linear-gradient(180deg, #27313F 0%, #081324 62%);
+    --eo-ombre: rgba(0, 0, 0, 0.35); --eo-fort: #3B2418; --eo-fort-encre: #FFB899; --eo-moyen: #3A321A; --eo-moyen-encre: #FFE08A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="sombre"] {
+  --fond: #081324; --surface: rgba(20, 36, 60, 0.72); --surface-2: #16294A; --encre: #E8F1FC; --pale: #A3B8D3; --trait: rgba(232, 241, 252, 0.12);
+  --accent: #7CC0FF; --accent-encre: #081324; --danger: #FF8A73;
+  --eo-soleil: #FFC845; --eo-nuage: #A9BBD2; --eo-pluie: #7CC0FF; --eo-neige: #CFE4FA; --eo-eclair: #FFD166;
+  --eo-ciel-clair: linear-gradient(180deg, #123A6B 0%, #081324 62%); --eo-ciel-nuageux: linear-gradient(180deg, #243650 0%, #081324 62%);
+  --eo-ciel-pluie: linear-gradient(180deg, #1D2E46 0%, #081324 62%); --eo-ciel-neige: linear-gradient(180deg, #2A3C58 0%, #081324 62%);
+  --eo-ciel-orage: linear-gradient(180deg, #2A2845 0%, #081324 62%); --eo-ciel-brume: linear-gradient(180deg, #27313F 0%, #081324 62%);
+  --eo-ombre: rgba(0, 0, 0, 0.35); --eo-fort: #3B2418; --eo-fort-encre: #FFB899; --eo-moyen: #3A321A; --eo-moyen-encre: #FFE08A;
+  color-scheme: dark;
+}
+:root[data-theme="clair"] { color-scheme: light; }
+
+/* ---- Écran -------------------------------------------------------------------------------------- */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.eo-ecran { min-height: 100dvh; display: flex; flex-direction: column; background: var(--eo-ciel-clair) no-repeat, var(--fond); }
+.eo-ecran.ciel-nuageux { background-image: var(--eo-ciel-nuageux); }
+.eo-ecran.ciel-pluie { background-image: var(--eo-ciel-pluie); }
+.eo-ecran.ciel-neige { background-image: var(--eo-ciel-neige); }
+.eo-ecran.ciel-orage { background-image: var(--eo-ciel-orage); }
+.eo-ecran.ciel-brume { background-image: var(--eo-ciel-brume); }
+.eo-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.eo-tete h1 { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0 0.5rem; font-family: var(--police-titre); font-size: 1.375rem;
+  font-weight: 700; letter-spacing: -0.02em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.eo-tete h1 .ic { width: 1.15rem; height: 1.15rem; color: var(--pale); }
+.eo-defile { flex: 1; padding: 0.25rem 1rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.9rem; }
+.eo-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.eo-ib:hover { background: var(--surface); }
+.eo-petit { font-size: 0.8125rem; color: var(--pale); }
+.centre { text-align: center; }
+.eo-h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 700; }
+.eo-vide { margin: 2rem 0.5rem; text-align: center; color: var(--pale); }
+.eo-large { width: 100%; }
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.socle-btn .ic { width: 1.1rem; height: 1.1rem; }
+
+/* ---- Le dessin du temps ----------------------------------------------------------------------------- */
+.eo-dessin { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.eo-dessin .soleil { stroke: var(--eo-soleil); }
+.eo-dessin .nuage { stroke: var(--eo-nuage); fill: var(--surface); }
+.eo-dessin .pluie { stroke: var(--eo-pluie); }
+.eo-dessin .flocon { stroke: var(--eo-neige); }
+.eo-dessin .eclair { stroke: var(--eo-eclair); }
+.eo-dessin.grand { width: 7.5rem; height: 7.5rem; flex: none; }
+.eo-dessin.petit { width: 2rem; height: 2rem; flex: none; }
+
+/* ---- Maintenant ----------------------------------------------------------------------------------- */
+.eo-heros { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0.25rem 0.25rem; }
+.eo-heros-texte { display: flex; flex-direction: column; min-width: 0; }
+.eo-jour { font-size: 0.9375rem; font-weight: 600; color: var(--pale); }
+.eo-gros { font-family: var(--police-titre); font-size: 4.5rem; font-weight: 700; letter-spacing: -0.05em; line-height: 0.95; }
+.eo-min { font-size: 2rem; color: var(--pale); letter-spacing: -0.03em; }
+.eo-description { font-size: 1.125rem; font-weight: 600; margin-top: 0.25rem; }
+
+.eo-conseil { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem 1rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--trait);
+  backdrop-filter: blur(10px); }
+.eo-conseil strong { font-family: var(--police-titre); font-size: 1.125rem; }
+.eo-conseil.fort { background: var(--eo-fort); }
+.eo-conseil.fort strong { color: var(--eo-fort-encre); }
+.eo-conseil.moyen { background: var(--eo-moyen); }
+.eo-conseil.moyen strong { color: var(--eo-moyen-encre); }
+.eo-mesures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.75rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.eo-mesures span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.eo-mesures .ic { width: 1.1rem; height: 1.1rem; color: var(--pale); }
+
+/* ---- 7 jours ---------------------------------------------------------------------------------------- */
+.eo-semaine { display: flex; flex-direction: column; padding: 0.35rem 0.75rem; border-radius: 22px; background: var(--surface); border: 1px solid var(--trait);
+  backdrop-filter: blur(10px); }
+.eo-jour-ligne { display: grid; grid-template-columns: 4rem 2rem 2.6rem 2.2rem 1fr 2.2rem; align-items: center; gap: 0.5rem; width: 100%; min-height: 3.1rem;
+  border: 0; border-bottom: 1px solid var(--trait); background: none; color: var(--encre); text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; }
+.eo-jour-ligne:last-child { border-bottom: 0; }
+.eo-jour-ligne.choisi .eo-court { color: var(--accent); }
+.eo-jour-ligne.choisi { box-shadow: inset 3px 0 0 var(--accent); padding-left: 0.4rem; }
+.eo-court { font-weight: 600; }
+.eo-pluie { font-size: 0.75rem; font-weight: 600; color: var(--eo-pluie); }
+.eo-min-j { color: var(--pale); text-align: right; }
+.eo-max-j { font-weight: 600; }
+.eo-plage { position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); }
+.eo-plage span { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--eo-plage); }
+
+/* ---- Premier lancement --------------------------------------------------------------------------- */
+.eo-accueil { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 2rem 0.25rem 0; text-align: center; }
+.eo-accueil .eo-champ, .eo-accueil .socle-btn { width: 100%; }
+.eo-titre { margin: 0.25rem 0 0; font-family: var(--police-titre); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+.eo-ib.plein { background: var(--accent); color: var(--accent-encre); }
+.eo-champ .eo-ib { margin: 0.25rem; width: 2.5rem; height: 2.5rem; }
+
+/* ---- Une autre ville ---------------------------------------------------------------------------------- */
+.eo-chercher { display: flex; flex-direction: column; gap: 0.6rem; }
+.eo-champ { display: flex; align-items: center; gap: 0.5rem; padding-left: 1rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); color: var(--pale); }
+.eo-champ:focus-within { outline: 2px solid var(--accent); }
+.eo-champ input { flex: 1; min-width: 0; min-height: 3rem; border: 0; background: none; color: var(--encre); font-size: 1rem; }
+.eo-champ input:focus { outline: none; }
+.eo-puces { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.eo-puce { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 999px;
+  background: var(--surface); color: var(--encre); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.eo-puce .ic { width: 0.95rem; height: 0.95rem; color: var(--pale); }
+.eo-puce.maison { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.eo-puce.maison .ic { color: inherit; }
+.eo-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface-2); }
+.eo-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.eo-segments button.on { background: var(--encre); color: var(--fond); }
+
+@media (min-width: 46rem) {
+  .eo-defile, .eo-tete { max-width: 36rem; margin-inline: auto; width: 100%; }
+}

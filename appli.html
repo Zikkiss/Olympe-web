@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <title>Appli</title>
+  <link id="favicon" rel="icon" href="static/favicon.svg" type="image/svg+xml">
+  <link id="manifeste" rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="static/socle.css">
+  <script src="navigateur/pont.js"></script>
+  <script src="static/socle.js" defer></script>
+</head>
+<body>
+  <div id="reveil" class="reveil" role="status" aria-live="polite">
+    <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M8 52 32 10l24 42z" fill="#2f4fe0"/><path d="M22 52 32 34l10 18z" fill="#ffb547"/></svg>
+    <p class="reveil-titre">Réveil…</p>
+    <p class="reveil-etape">Chargement…</p>
+    <p class="reveil-note">La première fois, quelques secondes : ensuite, Olympe marche même sans réseau.</p>
+  </div>
+  <style>
+    .reveil { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: .4rem;
+      background: #0d1440; color: #e8ecf6; font-family: system-ui, sans-serif; text-align: center; padding: 1.5rem; }
+    .reveil p { margin: 0; } .reveil-titre { font-size: 1.3rem; font-weight: 600; }
+    .reveil-etape { color: #ffd37a; } .reveil-note { max-width: 22rem; font-size: .85rem; color: #aab3d9; }
+    .reveil.erreur .reveil-etape { color: #ff9b93; }
+  </style>
+  <!-- La page d'une appli (un dieu) : tout l'écran est à elle (dieux/<nom>/appli.js).
+       Elle tourne seule (web_main.py --appli <nom>, zip, Olympe-web) ou ouverte depuis Olympe
+       (appli.html?dieu=<nom>), avec les mêmes données. Voir static/socle.js. -->
+  <div id="appli" class="appli-racine" aria-live="polite"><p class="socle-attente">Chargement…</p></div>
+
+  <dialog id="socle-login" class="socle-login" aria-labelledby="socle-login-titre">
+    <form id="socle-login-form" method="dialog">
+      <h2 id="socle-login-titre">Code PIN</h2>
+      <input id="socle-pin" type="password" inputmode="numeric" autocomplete="current-password" required aria-label="Code PIN">
+      <p id="socle-login-erreur" class="socle-erreur" role="alert"></p>
+      <button class="socle-btn plein" type="submit">Entrer</button>
+    </form>
+  </dialog>
+  <div id="socle-toast" class="socle-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

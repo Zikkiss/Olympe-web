@@ -1,0 +1,119 @@
+/* Hélios, l'appli (appli.html?dieu=helios, --appli helios) : les lumières.
+   Charbon chaud, ambre du soleil ; chaque pièce rayonne selon son intensité (et sa couleur) ;
+   Inter Display (chiffres, titres) et Instrument Sans (texte) ; sombre d'abord, clair « midi ». */
+
+@font-face { font-family: "Inter Display"; font-weight: 700; font-display: swap; src: url("polices/InterDisplay-Bold.woff") format("woff"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("polices/InstrumentSans-Regular.woff") format("woff"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600 700; font-display: swap; src: url("polices/InstrumentSans-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : sombre d'abord ---------------------------------------------------------------- */
+:root {
+  --fond: #14110D; --surface: #1F1A14; --surface-2: #2A231B; --encre: #FBF3E6; --pale: #C2B29C; --trait: #352C21;
+  --accent: #FFB547; --accent-encre: #14110D; --danger: #FF8A73;
+  --police: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --police-titre: "Inter Display", ui-sans-serif, system-ui, sans-serif;
+  --hl-lumiere: #FFC861; --hl-eteinte: #5A4E3E; --hl-ombre: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --fond: #F8F3EA; --surface: #FFFFFF; --surface-2: #EFE6D7; --encre: #2B2216; --pale: #6E604C; --trait: #E5D9C6;
+    --accent: #B86A00; --accent-encre: #FFFFFF; --danger: #B3261E;
+    --hl-lumiere: #F2A516; --hl-eteinte: #BBAA90; --hl-ombre: rgba(43, 34, 22, 0.14);
+    color-scheme: light;
+  }
+}
+:root[data-theme="clair"] {
+  --fond: #F8F3EA; --surface: #FFFFFF; --surface-2: #EFE6D7; --encre: #2B2216; --pale: #6E604C; --trait: #E5D9C6;
+  --accent: #B86A00; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --hl-lumiere: #F2A516; --hl-eteinte: #BBAA90; --hl-ombre: rgba(43, 34, 22, 0.14);
+  color-scheme: light;
+}
+
+/* ---- Écran -------------------------------------------------------------------------------------- */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.hl-ecran { display: flex; flex-direction: column; min-height: 100dvh; }
+.hl-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.hl-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.5rem; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; }
+.hl-defile { flex: 1; padding: 0.25rem 1rem max(1.5rem, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 0.9rem; }
+.hl-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.hl-ib:hover { background: var(--surface-2); }
+.hl-petit { font-size: 0.8125rem; color: var(--pale); }
+.centre { text-align: center; }
+.hl-h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 700; }
+.hl-vide, .hl-note { margin: 0.25rem 0; text-align: center; font-size: 0.8125rem; color: var(--pale); }
+.hl-large { width: 100%; }
+.hl-gros { font-family: var(--police-titre); font-size: 2.25rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hl-erreur { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.7rem 0.9rem; border-radius: 14px; background: var(--surface); color: var(--danger);
+  font-size: 0.875rem; border: 1px solid var(--trait); }
+.hl-erreur .ic { width: 1.1rem; height: 1.1rem; }
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+
+/* ---- Résumé et « tout » ------------------------------------------------------------------------- */
+.hl-resume { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+.hl-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.hl-segments button { flex: 1; min-height: 2.5rem; padding: 0 0.9rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale);
+  cursor: pointer; white-space: nowrap; }
+.hl-segments button.on { background: var(--encre); color: var(--fond); }
+
+/* ---- Pièces --------------------------------------------------------------------------------------- */
+.hl-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
+.hl-piece { --niveau: 0; --lueur: 0; --teinte: var(--hl-lumiere); position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto;
+  gap: 0.5rem 0.6rem; padding: 0.9rem; border-radius: 24px; background: var(--surface); border: 1px solid var(--trait); overflow: hidden; isolation: isolate; }
+.hl-piece::before { content: ""; position: absolute; inset: -40% -40% auto auto; width: 120%; aspect-ratio: 1; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, var(--teinte) 0%, transparent 62%); opacity: calc(var(--lueur) * 0.42); transition: opacity 0.25s; }
+.hl-piece.allumee { border-color: color-mix(in srgb, var(--teinte) 45%, var(--trait)); }
+.hl-piece.muette { opacity: 0.6; }
+.hl-interrupteur { grid-row: 1; grid-column: 1; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 0; border-radius: 50%; background: var(--surface-2);
+  color: var(--hl-eteinte); cursor: pointer; }
+.hl-piece.allumee .hl-interrupteur { background: color-mix(in srgb, var(--teinte) 22%, var(--surface)); color: var(--teinte); }
+.hl-interrupteur:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hl-soleil { width: 2rem; height: 2rem; overflow: visible; }
+.hl-soleil .disque { fill: currentColor; }
+.hl-soleil .rayon { stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-origin: 0 0;
+  stroke-dasharray: calc(1 + var(--niveau) * 2.4) 10; opacity: calc(0.35 + var(--niveau) * 0.65); transition: stroke-dasharray 0.2s; }
+.hl-nom { grid-row: 2; grid-column: 1 / -1; display: flex; align-items: center; gap: 0.15rem; min-width: 0; padding: 0; border: 0; background: none; color: var(--encre); font: inherit;
+  font-weight: 700; font-size: 1.0625rem; text-align: left; cursor: pointer; }
+.hl-nom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hl-nom .ic { width: 1rem; height: 1rem; color: var(--pale); }
+.hl-etat { grid-row: 1; grid-column: 2; justify-self: end; align-self: start; font-size: 0.875rem; font-weight: 600; color: var(--pale); font-variant-numeric: tabular-nums; }
+.hl-piece.allumee .hl-etat { color: var(--encre); }
+.hl-piece input[type=range], .hl-champ input[type=range] { grid-column: 1 / -1; width: 100%; min-height: 2.5rem; accent-color: var(--teinte, var(--accent)); }
+.hl-piece:not(.allumee) input[type=range] { accent-color: var(--hl-eteinte); }
+
+/* ---- Une pièce --------------------------------------------------------------------------------------- */
+.hl-detail { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0 0.5rem; }
+.hl-lampe { --niveau: 0; --lueur: 0; --teinte: var(--hl-lumiere); display: grid; place-items: center; width: 8rem; height: 8rem; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--teinte) calc(var(--lueur) * 45%), var(--surface)) 0%, var(--surface) 70%);
+  color: var(--hl-eteinte); border: 1px solid var(--trait); }
+.hl-lampe.allumee { color: var(--teinte); box-shadow: 0 0 calc(var(--lueur) * 60px) color-mix(in srgb, var(--teinte) 40%, transparent); }
+.hl-lampe .hl-soleil { width: 4rem; height: 4rem; }
+.hl-champ { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.875rem; color: var(--pale); }
+.hl-roue { position: relative; width: min(16rem, 70vw); aspect-ratio: 1; margin: 0.5rem auto; border-radius: 50%; cursor: crosshair; touch-action: none;
+  background: radial-gradient(circle, #fff 0%, transparent 70%), conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.hl-roue:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hl-repere { display: none; position: absolute; width: 1.6rem; height: 1.6rem; margin: -0.8rem 0 0 -0.8rem; border-radius: 50%; border: 3px solid #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.hl-pastilles, .hl-blancs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.hl-pastille { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--trait); cursor: pointer; }
+.hl-pastille.choisie { outline: 3px solid var(--encre); outline-offset: 2px; }
+.hl-blanc { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+
+/* ---- Relier Home Assistant -------------------------------------------------------------------------- */
+.hl-simule { align-self: center; min-height: 2.75rem; padding: 0 1rem; border: 1px dashed var(--trait); border-radius: 999px; background: none;
+  color: var(--pale); font: inherit; font-size: 0.875rem; cursor: pointer; }
+.hl-simule strong { color: var(--accent); }
+.hl-champ input[type=url], .hl-jeton input { width: 100%; min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 14px;
+  background: var(--surface); color: var(--encre); font-size: 1rem; }
+.hl-trouves { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hl-puce { min-height: 2.5rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); color: var(--encre);
+  font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.hl-jeton { display: flex; flex-direction: column; gap: 0.6rem; }
+.hl-jeton summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; }
+.hl-jeton > * + * { margin-top: 0.6rem; }
+.hl-jeton a { color: var(--accent); font-weight: 600; }
+
+@media (min-width: 46rem) {
+  .hl-defile, .hl-tete { max-width: 44rem; margin-inline: auto; width: 100%; }
+}

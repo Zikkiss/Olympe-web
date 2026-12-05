@@ -1,0 +1,176 @@
+/* Ploutos, l'appli (appli.html?dieu=ploutos, APK, --appli ploutos) : la drachme Π.
+   Émeraude, or blé, ocre ; Inter et Inter Display ; clair et sombre (automatique, ou dans les réglages).
+   Marque complète : olympe/dieux/ploutos/marque/. */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("polices/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("polices/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter Display"; font-weight: 700; font-display: swap; src: url("polices/InterDisplay-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : clair ------------------------------------------------------------------------ */
+:root {
+  --fond: #F3F7F4; --surface: #FFFFFF; --surface-2: #E3EFE8; --encre: #0B3D2E; --pale: #4F6B60; --trait: #D3E2D9;
+  --accent: #0E7A55; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --police: "Inter", ui-sans-serif, system-ui, sans-serif; --police-titre: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --pl-anneau: #0E7A55; --pl-piste: #DDE9E2; --pl-ocre: #B8702A; --pl-or: #7A4E00; --pl-revenu: #0E7A55; --pl-puce: #E3EFE8;
+  --pl-puce-danger: #FBE4DF; --pl-danger-ink: #8C1D17; --pl-pastille-revenu: #E9B949; --pl-barre-alerte: #C98A10;
+  --pl-nav-on: #0B3D2E; --pl-nav-on-encre: #E9B949; --pl-ombre: rgba(11, 61, 46, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #082A20; --surface: #0F3428; --surface-2: #123F31; --encre: #F6F1E3; --pale: #A9C7B8; --trait: #1F4D3E;
+    --accent: #E9B949; --accent-encre: #0B3D2E; --danger: #FF8A73;
+    --pl-anneau: #E9B949; --pl-piste: #123F31; --pl-or: #E9B949; --pl-revenu: #E9B949; --pl-puce: #123F31;
+    --pl-puce-danger: #3A2420; --pl-danger-ink: #FFB4A6; --pl-barre-alerte: #E9B949;
+    --pl-nav-on: #E9B949; --pl-nav-on-encre: #0B3D2E; --pl-ombre: rgba(0, 0, 0, 0.3);
+  }
+}
+:root[data-theme="sombre"] {
+  --fond: #082A20; --surface: #0F3428; --surface-2: #123F31; --encre: #F6F1E3; --pale: #A9C7B8; --trait: #1F4D3E;
+  --accent: #E9B949; --accent-encre: #0B3D2E; --danger: #FF8A73;
+  --pl-anneau: #E9B949; --pl-piste: #123F31; --pl-or: #E9B949; --pl-revenu: #E9B949; --pl-puce: #123F31;
+  --pl-puce-danger: #3A2420; --pl-danger-ink: #FFB4A6; --pl-barre-alerte: #E9B949;
+  --pl-nav-on: #E9B949; --pl-nav-on-encre: #0B3D2E; --pl-ombre: rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+:root[data-theme="clair"] { color-scheme: light; }
+
+/* ---- Écrans ------------------------------------------------------------------------------------ */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pl-ecran { display: flex; flex-direction: column; height: 100dvh; }
+.pl-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.pl-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.25rem; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-defile { flex: 1; overflow-y: auto; padding: 0.25rem 1rem 7.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.pl-defile > * { flex-shrink: 0; }
+.pl-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.pl-ib:hover { background: var(--surface-2); }
+.pl-ib.plein { background: var(--accent); color: var(--accent-encre); }
+.pl-ib.cache { visibility: hidden; }
+.pl-petit { font-size: 0.8125rem; color: var(--pale); }
+.pl-petit.centre, .centre { text-align: center; }
+.pl-petit.pleine { grid-column: 1 / -1; margin: 0; }
+.pl-h2 { margin: 0.6rem 0 0; font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+.pl-vide, .pl-note { margin: 0.25rem 0; text-align: center; font-size: 0.875rem; color: var(--pale); }
+.pl-note { font-size: 0.8125rem; }
+.pl-lien { min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; font: inherit; font-weight: 600; color: var(--pl-or);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pl-lien.centre { align-self: center; }
+.pl-large { width: 100%; }
+.pl-or { font-size: 0.875rem; font-weight: 600; color: var(--pl-or); }
+.pl-revenu { color: var(--pl-revenu); }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.socle-btn.danger { color: var(--danger); }
+
+/* ---- Synchronisation ---------------------------------------------------------------------------- */
+.pl-synchro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.5rem; margin: -0.35rem 0 0; font-size: 0.8125rem; color: var(--pale); }
+.pl-point { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--pale); flex: none; }
+.pl-synchro.ok .pl-point { background: var(--pl-anneau); }
+.pl-synchro.hors-ligne .pl-point { background: var(--pl-or); }
+.pl-synchro .pl-lien { margin-left: auto; font-size: 0.8125rem; }
+
+/* ---- Jauge ------------------------------------------------------------------------------------- */
+.pl-jauge { position: relative; width: min(13rem, 66vw); aspect-ratio: 1; margin: 0.4rem auto 0; display: grid; place-items: center; }
+.pl-jauge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl-jauge circle { fill: none; }
+.pl-jauge .piste { stroke: var(--pl-piste); }
+.pl-jauge .pointilles { stroke: var(--pl-ocre); stroke-opacity: 0.55; stroke-width: 1.5; stroke-dasharray: 2 6; }
+.pl-jauge .arc { stroke: var(--pl-anneau); stroke-linecap: round; }
+.pl-jauge.depasse .arc { stroke: var(--danger); }
+@media (prefers-reduced-motion: no-preference) { .pl-jauge .arc { transition: stroke-dasharray 0.5s ease-out; } }
+.pl-jauge-centre { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.1rem; padding: 0 2rem; }
+.pl-jauge-centre .pl-or, .pl-jauge-centre .pl-lien { font-size: 0.8125rem; white-space: nowrap; }
+.pl-gros { font-family: var(--police-titre); font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.pl-gros.long { font-size: 2rem; }
+.pl-gros.tres-long { font-size: 1.6rem; }
+.pl-jauge.depasse .pl-gros { color: var(--danger); }
+.pl-sous { margin: 0; text-align: center; font-size: 0.8125rem; color: var(--pale); }
+
+/* ---- Catégories (puces) -------------------------------------------------------------------------- */
+.pl-puces { display: flex; gap: 0.5rem; margin: 0.4rem 0 0; padding: 0.1rem 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.pl-puces::-webkit-scrollbar { display: none; }
+.pl-puce { flex: none; min-width: 7rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; padding: 0.7rem 0.85rem;
+  border: 0; border-radius: 18px; background: var(--pl-puce); color: var(--encre); text-align: left; cursor: pointer; scroll-snap-align: start; }
+.pl-puce strong { font-family: var(--police-titre); font-size: 1.125rem; }
+.pl-pct { font-size: 0.75rem; font-weight: 600; color: var(--pl-or); }
+.pl-puce.depasse { background: var(--pl-puce-danger); }
+.pl-puce.depasse .pl-petit { color: var(--pl-danger-ink); }
+.pl-puce.depasse .pl-pct { color: var(--danger); }
+
+/* ---- Opérations ------------------------------------------------------------------------------------ */
+.pl-ops { display: flex; flex-direction: column; }
+.pl-op { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.4rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--trait);
+  background: none; color: var(--encre); text-align: left; cursor: pointer; }
+.pl-op.statique { cursor: default; }
+.pl-op:hover .pl-op-nom { text-decoration: underline; }
+.pl-op.statique:hover .pl-op-nom { text-decoration: none; }
+.pl-pastille { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 12px; display: grid; place-items: center; font-size: 0.8125rem; font-weight: 600;
+  background: var(--pl-puce); color: var(--pale); }
+.pl-pastille.revenu { background: var(--pl-pastille-revenu); color: #0B3D2E; }
+.pl-op-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pl-op-nom { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-op-montant { font-family: var(--police-titre); font-weight: 700; white-space: nowrap; }
+.pl-op.revenu .pl-op-montant { color: var(--pl-revenu); }
+.pl-jour { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; }
+.pl-jour .pl-h2 { margin: 0; font-size: 0.9375rem; }
+.pl-filtres { display: flex; gap: 0.4rem; margin: 0 -1rem; padding: 0 1rem; overflow-x: auto; scrollbar-width: none; }
+.pl-filtres::-webkit-scrollbar { display: none; }
+.pl-filtre { flex: none; min-height: 2.5rem; padding: 0 0.9rem; border: 1px solid var(--trait); border-radius: 999px; background: none; color: var(--encre);
+  font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.pl-filtre.on { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+.pl-recherche { display: flex; align-items: center; gap: 0.4rem; padding-left: 0.85rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); color: var(--pale); }
+.pl-recherche input { flex: 1; min-width: 0; min-height: 2.75rem; border: 0; background: none; color: var(--encre); font-size: 1rem; }
+.pl-recherche input:focus { outline: none; }
+.pl-recherche:focus-within { outline: 2px solid var(--accent); }
+
+/* ---- Chaque mois ----------------------------------------------------------------------------------- */
+.pl-bilan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding: 1rem; border-radius: 20px; background: var(--pl-puce); }
+.pl-bilan > div { display: flex; flex-direction: column; }
+.pl-bilan strong { font-family: var(--police-titre); font-size: 1.5rem; }
+
+/* ---- Budgets ---------------------------------------------------------------------------------------- */
+.pl-budgets { display: flex; flex-direction: column; }
+.pl-budget { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; padding: 0.8rem 0; border: 0; border-bottom: 1px solid var(--trait); background: none;
+  color: var(--encre); text-align: left; cursor: pointer; }
+.pl-budget-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.pl-budget-tete strong { color: var(--encre); }
+.pl-barre { display: block; height: 8px; border-radius: 4px; background: var(--pl-piste); overflow: hidden; }
+.pl-barre span { display: block; height: 100%; border-radius: inherit; background: var(--pl-anneau); }
+.pl-budget.alerte .pl-barre span { background: var(--pl-barre-alerte); }
+.pl-budget.depasse .pl-barre span { background: var(--danger); }
+.pl-carte-synchro { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; padding: 0.9rem 1rem; border: 1px solid var(--trait); border-radius: 18px; }
+.pl-carte-synchro > .ic { color: var(--pl-anneau); }
+
+/* ---- Formulaires ------------------------------------------------------------------------------------ */
+.pl-montant { display: flex; align-items: baseline; justify-content: center; gap: 0.4rem; padding: 0.5rem 0 0.25rem; font-family: var(--police-titre);
+  font-size: 2.75rem; font-weight: 700; }
+.pl-montant input { width: 7ch; border: 0; border-bottom: 2px solid var(--trait); background: none; color: var(--encre); font: inherit; text-align: center;
+  letter-spacing: -0.03em; }
+.pl-montant input:focus { outline: none; border-bottom-color: var(--accent); }
+.pl-champs { display: flex; flex-direction: column; gap: 0.9rem; }
+.pl-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--pale); }
+.pl-champ input, .pl-champ select, .pl-champ-ligne input { min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 14px;
+  background: var(--surface); color: var(--encre); font-size: 1rem; width: 100%; }
+.pl-champ-ligne { display: flex; align-items: center; gap: 0.5rem; }
+.pl-champ-ligne input { flex: 1; min-width: 0; }
+.pl-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.pl-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.pl-segments button.on { background: var(--encre); color: var(--fond); }
+
+/* ---- Barre du bas ------------------------------------------------------------------------------------ */
+.pl-barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  padding: 1.25rem 0.75rem max(0.6rem, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(transparent, var(--fond) 45%); }
+.pl-barre-bas > * { pointer-events: auto; }
+.pl-rond { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface);
+  color: var(--encre); cursor: pointer; flex: none; box-shadow: 0 6px 20px var(--pl-ombre); }
+.pl-rond.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.pl-rond.on { background: var(--pl-nav-on); border-color: var(--pl-nav-on); color: var(--pl-nav-on-encre); }
+.pl-capsule { flex: 1; display: flex; padding: 0.25rem; border-radius: 30px; border: 1px solid var(--trait); background: var(--surface); box-shadow: 0 6px 20px var(--pl-ombre); }
+.pl-onglet { flex: 1; display: grid; place-items: center; height: 2.75rem; border: 0; border-radius: 24px; background: none; color: var(--encre); cursor: pointer;
+  transition: background 0.2s; }
+.pl-onglet.on { background: var(--pl-nav-on); color: var(--pl-nav-on-encre); }
+.pl-onglet .ic, .pl-rond .ic { width: 1.6rem; height: 1.6rem; }
+
+@media (min-width: 46rem) {
+  .pl-defile, .pl-tete, .pl-barre-bas { max-width: 40rem; margin-inline: auto; width: 100%; }
+}
