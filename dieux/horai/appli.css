@@ -1,0 +1,150 @@
+/* Hôrai, l'appli (appli.html?dieu=horai, --appli horai) : les Heures.
+   Lumière du jour : sable, terre cuite, ocre doré ; Inter Display (dates, heures) et Instrument Sans (texte) ;
+   clair d'abord, sombre « crépuscule » (automatique, ou dans les réglages). */
+
+@font-face { font-family: "Inter Display"; font-weight: 700; font-display: swap; src: url("polices/InterDisplay-Bold.woff") format("woff"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("polices/InstrumentSans-Regular.woff") format("woff"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600 700; font-display: swap; src: url("polices/InstrumentSans-Bold.woff") format("woff"); }
+
+/* ---- Couleurs : clair (le jour) ------------------------------------------------------------------- */
+:root {
+  --fond: #FAF5EE; --surface: #FFFFFF; --surface-2: #F3E8DA; --encre: #2E2219; --pale: #6E5E50; --trait: #E9DCCB;
+  --accent: #B24A1F; --accent-encre: #FFFFFF; --danger: #B3261E;
+  --police: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --police-titre: "Inter Display", ui-sans-serif, system-ui, sans-serif;
+  --ho-or: #9A5B00; --ho-point: #C4562A; --ho-google: #4E7A58; --ho-hero: linear-gradient(160deg, #FCE7CF 0%, #FAF5EE 70%);
+  --ho-nav-on: #2E2219; --ho-nav-on-encre: #FBD9A8; --ho-ombre: rgba(46, 34, 25, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    --fond: #1B1511; --surface: #251D17; --surface-2: #31261E; --encre: #F7ECDF; --pale: #C2AE9B; --trait: #3D3026;
+    --accent: #F0895A; --accent-encre: #1B1511; --danger: #FF8A73;
+    --ho-or: #F5B85A; --ho-point: #F0895A; --ho-google: #8FC29A; --ho-hero: linear-gradient(160deg, #3A2618 0%, #1B1511 75%);
+    --ho-nav-on: #F5B85A; --ho-nav-on-encre: #1B1511; --ho-ombre: rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="sombre"] {
+  --fond: #1B1511; --surface: #251D17; --surface-2: #31261E; --encre: #F7ECDF; --pale: #C2AE9B; --trait: #3D3026;
+  --accent: #F0895A; --accent-encre: #1B1511; --danger: #FF8A73;
+  --ho-or: #F5B85A; --ho-point: #F0895A; --ho-google: #8FC29A; --ho-hero: linear-gradient(160deg, #3A2618 0%, #1B1511 75%);
+  --ho-nav-on: #F5B85A; --ho-nav-on-encre: #1B1511; --ho-ombre: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+:root[data-theme="clair"] { color-scheme: light; }
+
+/* ---- Écrans ------------------------------------------------------------------------------------ */
+.ic { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ho-ecran { display: flex; flex-direction: column; height: 100dvh; }
+.ho-tete { display: flex; align-items: center; gap: 0.25rem; padding: max(0.6rem, env(safe-area-inset-top)) 0.75rem 0.4rem; }
+.ho-tete h1 { flex: 1; min-width: 0; margin: 0 0 0 0.25rem; font-family: var(--police-titre); font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ho-defile { flex: 1; overflow-y: auto; padding: 0.25rem 1rem 7.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.ho-defile > * { flex-shrink: 0; }
+.ho-ib { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: var(--encre);
+  cursor: pointer; flex: none; text-decoration: none; }
+.ho-ib:hover { background: var(--surface-2); }
+.ho-petit { font-size: 0.8125rem; color: var(--pale); }
+.centre { text-align: center; }
+.ho-h2 { margin: 0.7rem 0 0; font-family: var(--police-titre); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+.ho-vide, .ho-note { margin: 0.25rem 0; text-align: center; font-size: 0.875rem; color: var(--pale); }
+.ho-note { font-size: 0.8125rem; }
+.ho-accent { font-size: 0.875rem; font-weight: 700; color: var(--accent); }
+.ho-large { width: 100%; }
+.ho-lien { min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+.socle-btn.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.socle-btn.danger { color: var(--danger); }
+.socle-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+
+/* ---- Aujourd'hui ----------------------------------------------------------------------------------- */
+.ho-hero { display: flex; flex-direction: column; gap: 0.15rem; padding: 1.25rem 1.25rem 1.1rem; border-radius: 26px; background: var(--ho-hero); border: 1px solid var(--trait); }
+.ho-jour-semaine { font-size: 0.9375rem; font-weight: 700; color: var(--accent); }
+.ho-gros { font-family: var(--police-titre); font-size: 2.75rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+.ho-prochain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px solid var(--trait); }
+.ho-prochain .ic { width: 1.15rem; height: 1.15rem; color: var(--ho-or); }
+.ho-prochain .ho-accent { margin-left: auto; }
+.ho-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ho-actions .socle-btn { flex: 1; min-width: 9rem; }
+.ho-actions .ic { width: 1.1rem; height: 1.1rem; }
+.ho-resume { padding: 0.9rem 1rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--trait); }
+.ho-resume p { margin: 0 0 0.4rem; }
+.ho-resume ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.ho-resume li { display: flex; flex-direction: column; }
+.ho-resume li strong { font-size: 0.875rem; }
+.ho-resume li span { font-size: 0.9375rem; color: var(--pale); }
+
+/* ---- Rendez-vous ------------------------------------------------------------------------------------- */
+.ho-liste { display: flex; flex-direction: column; }
+.ho-rdv { display: grid; grid-template-columns: 4.25rem 4px 1fr; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.4rem; padding: 0.4rem 0;
+  border: 0; border-bottom: 1px solid var(--trait); background: none; color: var(--encre); text-align: left; cursor: pointer; }
+.ho-rdv:hover .ho-nom { text-decoration: underline; }
+.ho-heure { font-family: var(--police-titre); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ho-rdv.journee .ho-heure { font-family: var(--police); font-size: 0.8125rem; font-weight: 600; color: var(--pale); }
+.ho-trait { align-self: stretch; margin: 0.2rem 0; border-radius: 2px; background: var(--ho-point); }
+.ho-rdv.google .ho-trait { background: var(--ho-google); }
+.ho-texte { display: flex; flex-direction: column; min-width: 0; }
+.ho-nom { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ho-sticky { position: sticky; top: 0; z-index: 1; padding: 0.35rem 0; background: var(--fond); }
+
+/* ---- Mois ------------------------------------------------------------------------------------------- */
+.ho-calendrier { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.25rem; padding: 0.75rem; border-radius: 24px; background: var(--surface);
+  border: 1px solid var(--trait); }
+.ho-entete { padding: 0.25rem 0; text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--pale); }
+.ho-case { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; aspect-ratio: 1; min-height: 2.75rem; border: 0;
+  border-radius: 14px; background: none; color: var(--encre); font: inherit; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ho-case.vide { cursor: default; }
+.ho-case.passe { color: var(--pale); }
+.ho-case.auj { box-shadow: inset 0 0 0 2px var(--accent); }
+.ho-case.choisi { background: var(--encre); color: var(--fond); }
+.ho-case:not(.vide):not(.choisi):hover { background: var(--surface-2); }
+.ho-points { display: flex; gap: 2px; height: 5px; }
+.ho-points i { width: 5px; height: 5px; border-radius: 50%; background: var(--ho-point); }
+.ho-case.choisi .ho-points i { background: var(--ho-nav-on-encre); }
+.ho-jour-titre { display: flex; align-items: baseline; justify-content: space-between; }
+
+/* ---- Détail et formulaires ---------------------------------------------------------------------------- */
+.ho-detail { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 1.5rem 1rem; border-radius: 24px; background: var(--ho-hero);
+  border: 1px solid var(--trait); text-align: center; }
+.ho-champ { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.875rem; color: var(--pale); }
+.ho-champ input { min-height: 3rem; padding: 0 0.85rem; border: 1px solid var(--trait); border-radius: 14px; background: var(--surface); color: var(--encre);
+  font-size: 1rem; width: 100%; }
+.ho-champ[hidden] { display: none; }
+.ho-bloc { padding: 0 1rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--trait); }
+.ho-interrupteur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; cursor: pointer; }
+.ho-interrupteur input { appearance: none; flex: none; position: relative; width: 3rem; height: 1.75rem; margin: 0; border-radius: 999px; background: var(--trait);
+  cursor: pointer; transition: background 0.2s; }
+.ho-interrupteur input::after { content: ""; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--surface);
+  box-shadow: 0 1px 3px var(--ho-ombre); transition: transform 0.2s; }
+.ho-interrupteur input:checked { background: var(--accent); }
+.ho-interrupteur input:checked::after { transform: translateX(1.25rem); }
+.ho-interrupteur input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ho-interrupteur input, .ho-interrupteur input::after { transition: none; } }
+.ho-segments { display: flex; padding: 0.2rem; border: 1px solid var(--trait); border-radius: 999px; background: var(--surface); }
+.ho-segments button { flex: 1; min-height: 2.5rem; border: 0; border-radius: 999px; background: none; font-weight: 600; color: var(--pale); cursor: pointer; }
+.ho-segments button.on { background: var(--encre); color: var(--fond); }
+
+/* ---- Relier Google Agenda ------------------------------------------------------------------------- */
+.ho-relier { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.75rem 1rem; border-radius: 18px; background: var(--surface); border: 1px solid var(--trait); }
+.ho-relier summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: var(--accent); }
+.ho-relier[open] summary { margin-bottom: 0.25rem; }
+.ho-relier > * + * { margin-top: 0.6rem; }
+.ho-etapes { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9375rem; }
+.ho-etapes a { color: var(--accent); font-weight: 600; }
+.ho-relier textarea { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--trait); border-radius: 14px; background: var(--fond); color: var(--encre);
+  font: 0.875rem/1.4 ui-monospace, monospace; resize: vertical; }
+
+/* ---- Barre du bas ------------------------------------------------------------------------------------ */
+.ho-barre-bas { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  padding: 1.25rem 0.75rem max(0.6rem, env(safe-area-inset-bottom)); pointer-events: none; background: linear-gradient(transparent, var(--fond) 45%); }
+.ho-barre-bas > * { pointer-events: auto; }
+.ho-rond { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 1px solid var(--trait); background: var(--surface);
+  color: var(--encre); cursor: pointer; flex: none; box-shadow: 0 6px 20px var(--ho-ombre); }
+.ho-rond.plein { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
+.ho-capsule { flex: 1; display: flex; padding: 0.25rem; border-radius: 30px; border: 1px solid var(--trait); background: var(--surface); box-shadow: 0 6px 20px var(--ho-ombre); }
+.ho-onglet { flex: 1; display: grid; place-items: center; height: 2.75rem; border: 0; border-radius: 24px; background: none; color: var(--encre); cursor: pointer;
+  transition: background 0.2s; }
+.ho-onglet.on { background: var(--ho-nav-on); color: var(--ho-nav-on-encre); }
+.ho-onglet .ic, .ho-rond .ic { width: 1.6rem; height: 1.6rem; }
+
+@media (min-width: 46rem) {
+  .ho-defile, .ho-tete, .ho-barre-bas { max-width: 40rem; margin-inline: auto; width: 100%; }
+}

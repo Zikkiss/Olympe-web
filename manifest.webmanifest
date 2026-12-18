@@ -1,0 +1,1 @@
+{"name": "Olympe", "short_name": "Olympe", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0d1440", "theme_color": "#1a2370", "icons": [{"src": "static/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}

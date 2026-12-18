@@ -1,0 +1,15 @@
+/* Styles de la carte d'Hécate (accès). */
+.hecate-bloc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+.hecate-liste, .hecate-journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.hecate-liste li { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-small); background: var(--surface); }
+.hecate-liste li > div { flex: 1; min-width: 0; display: grid; }
+.hecate-nom { font-weight: 600; }
+.hecate-detail, .hecate-aide { font-size: 0.8125rem; color: var(--muted); }
+.hecate-journal li { display: flex; gap: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+.hecate-journal li.alerte { color: #ff9b93; }
+.hecate-quand { flex: none; min-width: 7.5rem; font-variant-numeric: tabular-nums; }
+.hecate-code { display: grid; gap: 0.2rem; justify-items: start; padding: 0.8rem 1rem; border-radius: var(--radius);
+  background: #ffb547; color: #3d2400; }
+.hecate-code strong { font-size: 2rem; letter-spacing: 0.15em; font-variant-numeric: tabular-nums; }
+.hecate-code .hecate-aide { color: #5a3a00; }

@@ -1,0 +1,28 @@
+/* Styles de la carte d'Hermès (messageries). */
+.hermes-canaux { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem;
+  font-size: 0.8125rem; color: var(--muted); }
+.hermes-canaux li { display: flex; gap: 0.4rem; align-items: center; }
+.hermes-canaux li.erreur { color: var(--danger, #d64545); }
+.hermes-canal { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.1rem 0.4rem;
+  border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.hermes-messages, .hermes-contacts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.hermes-messages li { display: grid; gap: 0.25rem; padding: 0.6rem 0.8rem; border-radius: var(--radius-small);
+  background: var(--surface); min-width: 0; }
+.hermes-messages li.non-lu { box-shadow: inset 3px 0 0 var(--accent); }
+.hermes-messages li .btn { justify-self: start; }
+.hermes-tete { display: flex; gap: 0.5rem; align-items: baseline; min-width: 0; }
+.hermes-de { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hermes-heure { font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hermes-objet { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hermes-corps { margin: 0; overflow-wrap: anywhere; white-space: pre-line;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.hermes-attente { display: grid; gap: 0.5rem; }
+.hermes-envoi { display: grid; gap: 0.3rem; padding: 0.7rem 0.8rem; border-radius: var(--radius-small);
+  border: 1px solid var(--accent); }
+.hermes-envoi p { margin: 0; display: flex; gap: 0.5rem; align-items: center; }
+.hermes-contacts { display: grid; gap: 0.45rem; justify-items: start; }
+.hermes-contacts ul { width: 100%; }
+.hermes-contacts li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
+.hermes-contacts li span { flex: 1; min-width: 8rem; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.hermes-texte { width: 100%; min-width: 0; padding: 0.55rem 0.7rem; font: inherit; color: var(--ink); resize: vertical;
+  background: var(--bg, transparent); border: 1px solid var(--line); border-radius: var(--radius-small); }

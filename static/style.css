@@ -1,0 +1,370 @@
+/* Iris, l'interface d'Olympe, disposée comme une messagerie.
+   En haut, la conversation, qui défile (le plus récent en bas). En bas, fixes :
+   la scène bleu nuit (le dieu qui vient d'agir, la maison au repos), le rail
+   « En cours » à côté, puis la saisie. La scène se replie en une ligne.
+   Sur petit écran, le rail passe sous la scène, en bande qui défile de côté.
+   Le contraste chaud (lumière) / froid (nuit) fait le caractère de l'interface. */
+
+:root {
+  --bg: #e8ecf6;          /* brume bleutée */
+  --surface: #ffffff;
+  --ink: #151b23;
+  --muted: #5b6673;
+  --line: #d9dee5;
+  --accent: #2f4fe0;      /* cobalt : actions et éléments actifs */
+  --night: #1a2370;       /* la scène */
+  --night-2: #2b3aa8;
+  --accent-ink: #ffffff;
+  --light: #ffb547;       /* lumière chaude d'une ampoule, touche dorée des icônes */
+  --light-ink: #4a2c00;
+  --glow-color: var(--light);
+  --g-n: #1a2370; --g-b: #2f4fe0; --g-c: #2b3aa8; --g-w: #ffffff;   /* icônes des dieux */
+  --ok: #1f8a55;
+  --danger: #b4302a;
+  --radius: 14px;
+  --radius-small: 8px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141b;
+    --surface: #171e27;
+    --ink: #e6ebf1;
+    --muted: #8f9ba8;
+    --line: #273140;
+    --accent: #8aa4ff;
+    --night: #141c5a;
+    --night-2: #24308f;
+    --accent-ink: #0f141b;
+    --light: #ffc46b;
+    --light-ink: #fff1d6;
+    --glow-color: color-mix(in srgb, var(--light) 38%, transparent);
+    --g-n: #ffffff; --g-b: #8fa0ff; --g-c: #c9d2ff; --g-w: #0f141b;
+    --ok: #5fd39a;
+    --danger: #ff8f86;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* La page tient exactement dans l'écran : seule la conversation défile.
+   dvh : la hauteur suit le clavier et la barre d'adresse du téléphone. */
+.app {
+  --dock-h: min(56dvh, 34rem);      /* hauteur maximale de la carte en bas */
+  max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+  height: 100vh; height: 100dvh;
+}
+
+/* ---- En-tête -------------------------------------------------------------------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1.1rem; }
+h1 { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; }
+.version { font-size: 0.8125rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.logo { width: 2rem; height: 2rem; }
+.lf-n { fill: var(--night); } .lf-b { fill: var(--accent); } .lf-c { fill: var(--night-2); } .lf-a { fill: var(--light); }
+@media (prefers-color-scheme: dark) { .lf-n { fill: #fff; } .lf-b { fill: #8fa0ff; } .lf-c { fill: #c9d2ff; } }
+
+/* État d'Iris : connexion, écoute, réflexion, parole */
+.status {
+  margin: 0; display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  font-size: 0.875rem; color: var(--muted);
+}
+.status::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--muted); }
+.status.online::before, .status.listening::before { background: var(--ok); }
+.status.heard::before, .status.thinking::before, .status.speaking::before { background: var(--accent); }
+.status.heard, .status.thinking, .status.speaking { color: var(--ink); border-color: var(--accent); }
+.status.offline { color: var(--danger); }
+.status.offline::before { background: var(--danger); }
+@media (prefers-reduced-motion: no-preference) {
+  .status.heard::before, .status.thinking::before, .status.speaking::before { animation: pulse 1s ease-in-out infinite; }
+}
+@keyframes pulse { 50% { transform: scale(1.6); opacity: 0.55; } }
+
+/* ---- Icônes des dieux : facettes + touche dorée (couleurs : variables --g-*) ---- */
+.god-icon { width: 1.5rem; height: 1.5rem; flex: none; }
+.gf-n { fill: var(--g-n); }  .gs-n { stroke: var(--g-n); }
+.gf-b { fill: var(--g-b); }  .gs-b { stroke: var(--g-b); }
+.gf-c { fill: var(--g-c); }  .gs-c { stroke: var(--g-c); }
+.gf-w { fill: var(--g-w); }
+.gf-a { fill: var(--light); } .gs-a { stroke: var(--light); }
+
+/* ---- Disposition : scène + rail -------------------------------------------------- */
+.main { display: flex; gap: 1rem; align-items: flex-start; }
+
+.stage {
+  flex: 1 1 36rem; min-width: 0; max-height: var(--dock-h); overflow: hidden;
+  display: flex; flex-direction: column; border-radius: 18px;
+  background: radial-gradient(140% 80% at 100% 0%, var(--night-2), var(--night) 62%);
+  /* Sur la nuit, les couleurs de base s'inversent : tout ce qui est dedans suit */
+  --surface: rgba(255, 255, 255, 0.07); --ink: #f1f3ff; --muted: #aab3e6; --line: rgba(255, 255, 255, 0.14);
+  --accent: #ffffff; --accent-ink: var(--night); --light-ink: #3d2400;
+  --g-n: #ffffff; --g-b: #8fa0ff; --g-c: #c9d2ff; --g-w: var(--night);
+  color: var(--ink);
+}
+/* Iris voyage sur l'arc-en-ciel : son liseré coiffe la scène */
+.rainbow { height: 4px; flex: none; background: linear-gradient(90deg, #ff6b6b, #ffb547, #ffe066, #5fd39a, #4aa8ff, #7b6cff, #d16bff); }
+.stage-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1rem 0 1.4rem; min-height: 3.2rem; }
+.stage-head h2 { min-width: 0; }
+.stage-actions { display: flex; align-items: center; gap: 0.4rem; flex: none; }
+.stage-head h2 { margin: 0; display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; font-weight: 600; }
+.stage-head .god-icon { width: 1.75rem; height: 1.75rem; }
+.god { font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+/* La carte défile à l'intérieur si elle est plus haute que la place laissée en bas */
+.stage-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 1.1rem; padding: 1rem 1.4rem 1.4rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage-body.enter { animation: enter 0.35s ease-out; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+.rail { flex: 0 1 18.5rem; min-width: 15rem; max-height: var(--dock-h); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 0.7rem; }
+
+/* Carte repliée : une seule ligne (le titre), le rail se cache aussi */
+.replier svg { transition: transform 0.2s ease; }
+.main.replie .stage-body, .main.replie .rail { display: none; }
+.main.replie .stage-head { padding-bottom: 0.9rem; }
+.main.replie .replier svg { transform: rotate(180deg); }
+.rail-title { margin: 0.2rem 0.25rem 0; font-size: 0.9375rem; font-weight: 600; color: var(--muted); }
+.rail-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.rail-empty { margin: 0 0.25rem; color: var(--muted); font-size: 0.9375rem; }
+.tile {
+  display: flex; flex-direction: column; gap: 0.4rem; width: 100%; padding: 0.85rem 1rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer;
+}
+.tile:hover { border-color: var(--accent); }
+.tile.is-focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tile-head { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.tile-head .god-icon { width: 1.35rem; height: 1.35rem; }
+.tile-head small { font-weight: 400; color: var(--muted); font-size: 0.8125rem; margin-left: auto; }
+.tile-line { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.tile-line .sub { color: var(--muted); font-size: 0.875rem; }
+.big-num { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.track-title { font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.dots { display: flex; gap: 4px; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.dots span.on { border-color: #e08a00; background: #ffb020; }
+
+/* ---- Conversation -------------------------------------------------------------------- */
+/* Le fil prend toute la place libre ; les messages s'empilent depuis le bas (margin-top: auto) */
+.fil { flex: 1 1 auto; min-height: 5rem; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; padding: 0.25rem 0.25rem 0; }
+.fil:focus { outline: none; }
+/* Les vieux messages s'effacent doucement sous l'en-tête */
+.fil { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem);
+       mask-image: linear-gradient(to bottom, transparent 0, #000 1.25rem); }
+.log { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.dock { flex: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.log li { max-width: min(42rem, 88%); overflow-wrap: anywhere; }
+.log .user { align-self: flex-end; padding: 0.45rem 0.95rem; background: var(--accent); color: var(--accent-ink); border-radius: 18px 18px 4px 18px; }
+.log .user .said { display: inline-flex; vertical-align: -0.15em; margin-right: 0.35rem; }
+.log .user .said svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.log .heard { align-self: flex-end; margin-top: -0.3rem; padding: 0 0.4rem; color: var(--muted); font-size: 0.8125rem; font-style: italic; }
+.log .olympe { align-self: flex-start; padding: 0.45rem 0.95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; }
+.log .notice, .log .empty { align-self: center; max-width: 100%; text-align: center; color: var(--muted); font-size: 0.9375rem; }
+.log .notice { padding: 0.3rem 0.85rem; border: 1px dashed var(--line); border-radius: 999px; }
+.log .notice.error { color: var(--danger); border-color: currentColor; }
+
+.composer {
+  display: flex; gap: 0.5rem; align-items: center; padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+}
+.composer:focus-within { border-color: var(--accent); }
+.composer input { flex: 1; min-width: 0; padding: 0.55rem 0; font: inherit; color: var(--ink); background: none; border: 0; }
+.composer input:focus-visible { outline: none; }
+.composer input::placeholder { color: var(--muted); }
+.composer .btn.primary { border-radius: 999px; min-height: 2.75rem; }
+
+/* ---- Boutons -------------------------------------------------------------------------- */
+.btn {
+  min-height: 2.5rem; padding: 0.45rem 1rem; cursor: pointer;
+  font: 500 0.9375rem/1 var(--font); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); padding-inline: 1.3rem; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.ghost { background: none; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.round {
+  width: 2.75rem; height: 2.75rem; flex: none; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.round svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.round:hover { border-color: var(--accent); }
+.round.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.round.big { width: 3.5rem; height: 3.5rem; }
+.round.big svg { width: 1.6rem; height: 1.6rem; }
+
+/* ---- Menu « Dieux » ------------------------------------------------------------------------ */
+.top-actions { position: relative; display: flex; align-items: center; gap: 0.6rem; }
+.menu-btn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 0; padding: 0.4rem 0.9rem; font-size: 0.875rem; }
+.menu-btn svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.menu {
+  position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 5; min-width: 15rem;
+  padding: 0.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(10, 16, 60, 0.18);
+}
+.menu ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.menu-item {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.55rem 0.7rem;
+  font: inherit; color: var(--ink); text-align: left; background: none; border: 0; border-radius: var(--radius-small); cursor: pointer;
+}
+.menu-item:hover, .menu-item:focus-visible { background: var(--bg); }
+.menu-item.is-focus { font-weight: 600; }
+.menu-item .god-icon { width: 1.5rem; height: 1.5rem; }
+.menu { max-height: min(75vh, 40rem); overflow-y: auto; width: min(24rem, calc(100vw - 2rem)); }
+.menu-actions { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0 0.6rem 0.5rem 2.9rem; }
+.chip {
+  padding: 0.25rem 0.6rem; font: 500 0.8125rem/1.2 var(--font); color: var(--ink); cursor: pointer; white-space: nowrap;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 999px;
+}
+.chip:hover, .chip:focus-visible { border-color: var(--accent); }
+.generic-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+/* ---- « Stop » : bandeau de sonnerie, et ce qui peut être arrêté dans « En cours » ---------- */
+.sonnerie { flex: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.sonnerie[hidden] { display: none; }
+.sonnerie-ligne {
+  display: flex; align-items: center; gap: 0.9rem; padding: 0.75rem 1rem;
+  background: #ffb547; color: #3d2400; border-radius: var(--radius); font-weight: 600; font-size: 1.05rem;
+}
+.sonnerie-icone { font-size: 1.5rem; }
+.sonnerie-texte { flex: 1; }
+.sonnerie .btn.primary { background: #3d2400; border-color: #3d2400; color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .sonnerie-icone { animation: sonne 0.6s ease-in-out infinite; }
+}
+@keyframes sonne { 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.tile-stop { cursor: default; }
+.stop-line { display: flex; align-items: center; gap: 0.55rem; }
+.stop-line .god-icon { width: 1.25rem; height: 1.25rem; flex: none; }
+.stop-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.small { min-height: 0; padding: 0.3rem 0.75rem; font-size: 0.8125rem; }
+
+/* ---- Glisser un fichier sur la page (emploi du temps .ics...) ------------------------------ */
+body.depot::after {
+  content: "Dépose ton fichier ici"; position: fixed; inset: 0.75rem; z-index: 20; display: grid; place-items: center;
+  font: 600 1.4rem/1.3 var(--font); color: var(--accent); background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border: 3px dashed var(--accent); border-radius: var(--radius); pointer-events: none;
+}
+
+.generic-reply { margin: 0; font-size: 1.15rem; line-height: 1.5; max-width: 40rem; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 1rem; align-items: baseline; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.empty-note { margin: 0; color: var(--muted); }
+
+/* ---- Accès invité (Hécate) : un badge, et pas de réglages d'Iris ---------------------------- */
+.invite-badge { margin: 0; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 600;
+  background: #ffb547; color: #3d2400; white-space: nowrap; }
+body.invite #reglages-btn { display: none; }
+/* Appli autonome (un dieu seul) : ni menu des dieux, ni réglages d'Olympe, ni retour à l'accueil */
+body.appli #menu-btn, body.appli #reglages-btn, body.appli #home { display: none; }
+.god-icon.logo { width: 2rem; height: 2rem; }
+/* Appli autonome : la carte du dieu occupe l'écran ; la conversation se réduit aux derniers
+   échanges, entre la carte et la saisie. Son thème (appli.css du dieu) peut tout recolorer. */
+body.appli .app { max-width: 46rem; }
+body.appli .dock { display: contents; }
+body.appli .sonnerie { order: 1; }
+body.appli .main { order: 2; flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; }
+/* Seulement le dernier message : la carte montre déjà le résultat */
+body.appli .fil { order: 3; flex: 0 1 auto; min-height: 0; max-height: 7.5rem; }
+body.appli .log li:not(:last-child) { display: none; }
+body.appli .composer { order: 4; }
+body.appli .rail, body.appli .stage-head, body.appli .rainbow { display: none; }
+body.appli .stage { flex: 1 1 auto; min-height: 0; max-height: none; }
+
+/* ---- Écran du code PIN ------------------------------------------------------------------- */
+.login { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 1.5rem;
+         background: radial-gradient(140% 90% at 100% 0%, var(--night-2), var(--night) 60%); }
+.login-card { width: min(22rem, 100%); display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+              padding: 2rem 1.75rem; text-align: center; background: var(--surface); color: var(--ink); border-radius: var(--radius); }
+.login-logo { width: 3.25rem; height: 3.25rem; }
+.login-card h2 { margin: 0; font-size: 1.25rem; }
+.login-help { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.login-card input { width: 100%; padding: 0.75rem; text-align: center; letter-spacing: 0.5em; font: 600 1.5rem/1 var(--font);
+                    color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-small); }
+.login-error { margin: 0; min-height: 1.25rem; color: var(--danger); font-size: 0.9375rem; }
+.login-card .btn { width: 100%; min-height: 2.75rem; font-size: 1rem; }
+
+/* ---- Petits écrans : une colonne ---------------------------------------------------------- */
+@media (max-width: 52rem) {
+  .app { --dock-h: 42dvh; padding: 0 0.75rem 0.75rem; gap: 0.6rem; }
+  /* En-tête sur une ligne : « Connectée » devient un simple point (le texte revient
+     quand Iris écoute, réfléchit ou perd la connexion), « Dieux » une icône */
+  .top { padding-top: 0.75rem; flex-wrap: nowrap; gap: 0.5rem; }
+  h1 { font-size: 1.25rem; gap: 0.45rem; }
+  .logo, .god-icon.logo { width: 1.7rem; height: 1.7rem; }
+  .top-actions { gap: 0.4rem; min-width: 0; }
+  .status { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .status.online { font-size: 0; gap: 0; padding: 0.65rem; }
+  .menu-texte { display: none; }
+  .menu-btn { padding: 0.5rem 0.6rem; }
+  .main { flex-direction: column; align-items: stretch; gap: 0.6rem; }
+  .stage { flex: 0 1 auto; }
+  /* Le rail devient une bande de tuiles qui défile de côté, sous la scène */
+  .rail { flex: none; min-width: 0; max-height: none; overflow: visible; }
+  .rail-title { display: none; }
+  .rail-list { flex-direction: row; overflow-x: auto; gap: 0.5rem; scroll-snap-type: x mandatory; }
+  .rail-list > * { flex: 0 0 min(16rem, 78vw); scroll-snap-align: start; }
+  .rail:has(.rail-empty) { display: none; }
+  .stage-head { padding: 0.7rem 0.6rem 0 1rem; min-height: 0; }
+  .stage-head h2 { font-size: 1.1rem; overflow: hidden; white-space: nowrap; }
+  .stage-head h2 .god { display: none; }          /* le nom du dieu : pas la place à côté des boutons */
+  .stage-head .btn { min-height: 2.25rem; padding: 0.35rem 0.8rem; font-size: 0.875rem; }
+  .stage-head .icon-btn { padding: 0.35rem; width: 2.25rem; height: 2.25rem; }
+  .stage-body { padding: 0.9rem 1rem 1.1rem; }
+}
+
+/* ---- Fenêtre (Iris.fenetre) : un formulaire par-dessus la page ---------------------- */
+.fenetre {
+  width: min(34rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(10, 15, 40, 0.35);
+}
+.fenetre::backdrop { background: rgba(10, 14, 30, 0.55); backdrop-filter: blur(2px); }
+.fenetre-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding: 1.4rem 1.5rem 1.2rem; }
+.fenetre-titre { margin: 0; font-size: 1.25rem; }
+.fenetre-intro { margin: -0.3rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.fenetre-section { margin: 0.4rem 0 -0.2rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--muted); }
+.fenetre-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.8rem 1rem; }
+.fenetre-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.4rem; }
+.champ { display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.champ label { font-size: 0.875rem; font-weight: 600; }
+.champ-ligne { display: flex; align-items: center; gap: 0.5rem; }
+.champ input {
+  flex: 1; width: 100%; min-width: 0; padding: 0.55rem 0.7rem; font: inherit; color: var(--ink);
+  background: var(--bg, transparent); border: 1px solid var(--line); border-radius: var(--radius-small);
+}
+/* Menus déroulants des fenêtres : comme les champs (la règle n'était que dans la carte d'un dieu,
+   absente quand Hypnos n'est pas chargé, en appli autonome par exemple) */
+.champ select { width: 100%; min-height: 2.6rem; padding: 0.55rem 0.7rem; font: inherit; color: var(--ink);
+  background: var(--bg, transparent); border: 1px solid var(--line); border-radius: var(--radius-small); }
+.champ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.champ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.champ input:invalid:not(:placeholder-shown) { border-color: #d64545; }
+.champ-unite { color: var(--muted); font-size: 0.875rem; min-width: 2rem; }
+.champ-aide { color: var(--muted); font-size: 0.8125rem; }
+.champ-case { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9375rem; cursor: pointer; }
+.champ-case input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.champ-erreur { color: var(--danger); }
+.champ-case input:disabled + span { opacity: 0.55; }
+.icon-btn { padding: 0.45rem; width: 2.4rem; height: 2.4rem; display: inline-grid; place-items: center; }
+.icon-btn svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }

@@ -1,0 +1,123 @@
+/* Styles de la carte d’Héphaïstos (chargés avec sa carte). */
+
+.routines { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: auto; }
+.routines .label { color: var(--muted); font-size: 0.875rem; margin-right: 0.25rem; display: flex; align-items: center; gap: 0.4rem; }
+.routines .god-icon { width: 1.2rem; height: 1.2rem; }
+
+/* ---- La carte : tableau des routines (routine | déclenchement | boutons) ----------------------- */
+.routines-compte { margin: 0 0 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+.table-routines-cadre { border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: clip; flex: none; }
+.table-routines { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.table-routines th { text-align: left; font-weight: 600; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+.table-routines td { padding: 0.65rem 0.9rem; vertical-align: middle; border-top: 1px solid var(--line); }
+.table-routines tbody tr:first-child td { border-top: 0; }
+.table-routines .routine-detail td { border-top: 0; padding-top: 0; }
+.routine.inactive td { opacity: 0.7; }
+.routine-col-nom { width: 34%; }
+.routine-col-quand { color: var(--ink); }
+.routine-col-boutons { width: 1%; white-space: nowrap; }
+.routine-nom { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0; border: 0; background: none;
+  color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.routine-chevron { display: inline-block; width: 0.8rem; color: var(--muted); transition: transform 0.15s ease; }
+.routine-nom[aria-expanded="true"] .routine-chevron { transform: rotate(90deg); }
+.routine-nom:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.routine-col-nom .routine-tag { margin-left: 0.4rem; }
+.routine-si { display: block; margin-top: 0.15rem; font-size: 0.8125rem; color: var(--muted); }
+.routine-detail p { margin: 0.15rem 0 0 1.15rem; font-size: 0.875rem; color: var(--muted); }
+.routine-tag { font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.routine-boutons { display: inline-flex; align-items: center; gap: 0.4rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.interrupteur {
+  position: relative; width: 2.4rem; height: 1.35rem; padding: 0; cursor: pointer; flex: none;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--line);
+}
+.interrupteur span { position: absolute; top: 2px; left: 2px; width: calc(1.35rem - 6px); height: calc(1.35rem - 6px);
+  border-radius: 50%; background: var(--ink); transition: transform 0.15s ease; }
+.interrupteur.on { background: #5fd39a; border-color: #5fd39a; }
+.interrupteur.on span { transform: translateX(1.05rem); background: #fff; }
+
+/* ---- L'éditeur (dans une fenêtre Iris.fenetre) ---------------------------------------------- */
+.fenetre:has(.editeur-routine) { width: min(46rem, calc(100vw - 1rem)); }
+.editeur-routine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.ed-section { min-width: 0; }
+.ed-section { display: grid; gap: 0.5rem; }
+.ed-ligne { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.6rem; border: 1px solid var(--line);
+  border-radius: var(--radius-small); background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.ed-ligne-corps { flex: 1; min-width: 0; }
+.ed-ligne-actions { display: flex; gap: 0.15rem; flex: none; }
+.ed-ligne-actions .btn { min-width: 2rem; padding-inline: 0.5rem; }
+.ed-pile { display: grid; gap: 0.45rem; }
+.ed-ligne-contenu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.editeur-routine select, .editeur-routine input[type=text], .editeur-routine input[type=number],
+.editeur-routine input[type=time], .editeur-routine input[type=date] {
+  min-width: 0; max-width: 100%; padding: 0.45rem 0.55rem; font: inherit; font-size: 0.9375rem; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-small);
+}
+.editeur-routine input[type=text] { width: 100%; }
+.editeur-routine .ed-court { width: 6.5rem; }
+.editeur-routine .ed-sorte { font-weight: 600; }
+.ed-numero { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8125rem;
+  font-weight: 600; background: var(--accent); color: var(--accent-ink); }
+.ed-aide { margin: 0; font-size: 0.8125rem; color: var(--muted); }
+.ed-case { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9375rem; cursor: pointer; }
+.ed-jours { display: inline-flex; gap: 0.25rem; }
+.ed-jour { width: 2rem; min-width: 2rem; padding: 0.3rem 0; justify-content: center; }
+.ed-jour.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.ed-params { display: grid; gap: 0.45rem; }
+.ed-param { display: grid; gap: 0.2rem; font-size: 0.875rem; }
+.ed-param > span:first-child { color: var(--muted); }
+.ed-pieces { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; }
+.ed-section > .btn { justify-self: start; }
+.ed-bas { display: flex; justify-content: flex-start; }
+.ed-supprimer { color: var(--danger); }
+.editeur-routine .champ input { background: var(--surface); }
+
+@media (max-width: 30rem) {
+  .fenetre:has(.editeur-routine) .fenetre-form { padding: 1rem 0.8rem 0.9rem; }
+  .ed-ligne { padding: 0.5rem; gap: 0.3rem; }
+  .ed-ligne { flex-wrap: wrap; }
+  .ed-ligne-actions { order: -1; width: 100%; justify-content: flex-end; }
+  .ed-tuiles { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+  .ed-jour { width: 1.8rem; min-width: 1.8rem; }
+  .table-routines, .table-routines tbody { display: block; }
+  .table-routines thead { display: none; }
+  .table-routines tr.routine { display: grid; grid-template-columns: 1fr; padding: 0.6rem 0.75rem 0.65rem;
+    border-top: 1px solid var(--line); }
+  .table-routines tbody tr.routine:first-child { border-top: 0; }
+  .table-routines tr.routine td { display: block; width: auto; padding: 0.15rem 0; border: 0; }
+  .table-routines tr.routine-detail:not([hidden]) { display: block; }
+  .table-routines .routine-detail td { display: block; padding: 0 0.75rem 0.6rem; }
+  .routine-detail p { margin-left: 0; }
+}
+
+/* ---- Formulaire déclaré par un dieu (ex. Lumières : lesquelles, puis quoi) ------------------ */
+.ed-formulaire { display: grid; gap: 0.6rem; }
+.ed-bloc { display: grid; gap: 0.4rem; padding: 0.55rem 0.65rem; border-radius: var(--radius-small);
+  border: 1px solid var(--line); background: var(--surface); }
+.ed-bloc-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.ed-bloc-titre { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.ed-groupe { display: grid; gap: 0.2rem; }
+.ed-segments { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; gap: 3px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent); border: 1px solid var(--line); }
+.ed-segment { padding: 0.4rem 0.6rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted);
+  font: inherit; font-size: 0.875rem; cursor: pointer; }
+.ed-segment.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.15); }
+.ed-tuiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.4rem; }
+.ed-tuile { display: grid; gap: 0.15rem; text-align: left; padding: 0.55rem 0.7rem; cursor: pointer; font: inherit;
+  border-radius: var(--radius-small); border: 1px solid var(--line); color: var(--ink);
+  background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.ed-tuile:hover { border-color: var(--accent); }
+.ed-tuile.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.ed-tuile-nom { font-weight: 600; font-size: 0.9375rem; }
+.ed-tuile-etat { font-size: 0.8125rem; color: var(--muted); }
+.ed-tuile.on .ed-tuile-etat { color: var(--accent); }
+.ed-reglage { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; min-height: 2rem; }
+.ed-reglage .ed-case:has(input:disabled) { opacity: 0.65; cursor: default; }
+.ed-pastilles { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ed-pastille { width: 1.6rem; height: 1.6rem; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--line); box-shadow: inset 0 0 0 2px var(--surface); }
+.ed-pastille.on { border-color: var(--ink); }
+.ed-pastille:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ed-curseur-ligne { flex: 1; min-width: 10rem; flex-wrap: nowrap; }
+.editeur-routine .ed-curseur { flex: 1; min-width: 6rem; accent-color: var(--accent); }
+.ed-valeur { font-variant-numeric: tabular-nums; min-width: 3.2rem; text-align: right; font-size: 0.9375rem; }

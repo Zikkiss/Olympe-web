@@ -1,0 +1,17 @@
+/* Ploutos dans Olympe : le mois en trois chiffres (l'appli complète : appli.js, appli.css). */
+.pl-c { display: flex; flex-direction: column; gap: 0.9rem; font-variant-numeric: tabular-nums; }
+.pl-c-chiffres { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.pl-c-chiffres li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem; border-radius: 16px; background: rgba(255, 255, 255, 0.07); }
+.pl-c-chiffres strong { font-size: 1.125rem; }
+.pl-c-petit { font-size: 0.8125rem; color: var(--muted); }
+.pl-c-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pl-c-actions .btn { min-height: 2.75rem; }
+
+/* La barre du budget (aussi dans la tuile « En cours ») */
+
+/* ---- Tuile du rail (Olympe) ----------------------------------------------------------- */
+.budget-barre { flex: none; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.budget-barre > span { display: block; height: 100%; background: #5fd39a; border-radius: 4px; }
+.budget-barre.alerte > span { background: #ffb547; }
+.budget-barre.depasse > span { background: #ff8f86; }
+

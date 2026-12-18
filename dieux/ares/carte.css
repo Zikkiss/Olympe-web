@@ -1,0 +1,9 @@
+/* Arès dans Olympe : le résumé du jour (l'appli complète : appli.js, appli.css). */
+.ar-c { display: flex; flex-direction: column; gap: 0.9rem; font-variant-numeric: tabular-nums; }
+.ar-c-chiffres { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.ar-c-chiffres li { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem; border-radius: 16px; background: rgba(255, 255, 255, 0.07); }
+.ar-c-chiffres strong { font-size: 1.125rem; }
+.ar-c-petit { font-size: 0.8125rem; color: var(--muted); }
+.ar-c-prochaine { margin: 0; }
+.ar-c-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ar-c-actions .btn { min-height: 2.75rem; }

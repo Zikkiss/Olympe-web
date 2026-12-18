@@ -1,0 +1,18 @@
+/* Styles de la carte de Zeus (chargés avec sa carte). */
+
+/* ---- Carte de Zeus : bilan et test système ---------------------------------------------- */
+.verdict { display: flex; align-items: center; gap: 0.9rem; font-size: 1.3rem; font-weight: 600; }
+.verdict .mark { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.4rem; background: #5fd39a; color: #06321d; }
+.verdict.bad .mark { background: #ff8f86; color: #4a0e0a; }
+
+.list .ok { color: #5fd39a; font-weight: 600; min-width: 1.2rem; }
+.list .ko { color: #ff8f86; font-weight: 600; min-width: 1.2rem; }
+.list .name { min-width: 9rem; font-weight: 500; }
+
+/* Synchronisation des appareils */
+.zeus-appareils { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.zeus-appareils h4 { margin: 0 0 0.25rem; font-size: 0.9375rem; }
+.zeus-appareils p { margin: 0 0 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.zeus-appareils.ko p { color: var(--danger); }
+.zeus-appareils-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.zeus-appareils-actions .btn { min-height: 2.75rem; }
